@@ -223,6 +223,39 @@ details[open] .chev{transform:rotate(180deg)}
 .namechip{min-height:44px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#FCFBF8;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;touch-action:manipulation}
 .sheet-foot{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-top:8px;border-top:1px solid var(--line-soft)}
 
+/* ---------- roster ---------- */
+.field > span small{font-weight:600;color:var(--muted);font-size:11px}
+.mem-add{margin-top:4px}
+.mem-add > .btn{margin-top:10px}
+.bulk{margin-top:2px;padding:2px 12px 12px;border:1px dashed var(--sage-line);border-radius:14px;background:var(--sage-mist)}
+.bulk textarea{width:100%;min-height:88px;border:1.5px solid var(--line);border-radius:13px;background:#fff;padding:10px 12px;font-family:inherit;font-size:16px;line-height:1.5;color:var(--ink);letter-spacing:-0.01em;outline:none;resize:vertical}
+.bulk textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(58,107,98,.12)}
+.bulk textarea::placeholder{color:#A8A69E;font-weight:500}
+.bulk .btn{margin-top:10px}
+.ml{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.m-row{border:1px solid var(--line-soft);border-radius:14px;background:#FCFBF8;overflow:hidden}
+.m-main{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:52px;padding:9px 12px;background:transparent;border:0;text-align:left;cursor:pointer;touch-action:manipulation;font-family:inherit;color:var(--ink)}
+.m-top{display:flex;align-items:center;gap:7px;min-width:0}
+.m-name{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-badge{flex:none;font-size:11px;font-weight:800;color:var(--sage-dark);background:var(--sage-soft);border:1px solid var(--sage-line);border-radius:99px;padding:2px 8px;white-space:nowrap;line-height:1.5}
+.m-badge.zero{color:var(--muted);background:#F2F0EA;border-color:var(--line)}
+.m-edit-hint{margin-left:auto;flex:none;font-size:12px;color:var(--muted);line-height:1}
+.m-meta{font-size:12px;color:var(--muted);font-weight:600;line-height:1.45;word-break:break-word}
+.m-rem{display:flex;align-items:center;gap:8px;padding:6px 10px 8px 12px;border-top:1px dashed var(--line-soft)}
+.m-remcap{font-size:11.5px;font-weight:700;color:var(--muted);margin-right:auto;white-space:nowrap}
+.m-remtxt{font-size:13px;font-weight:800;color:var(--sage-dark);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.m-step{min-width:44px;min-height:44px;flex:none;border-radius:12px;border:1px solid var(--sage-line);background:#fff;color:var(--sage-dark);font-size:13.5px;font-weight:800;cursor:pointer;touch-action:manipulation;padding:0 8px;font-variant-numeric:tabular-nums}
+.m-step:active{transform:scale(.96)}
+.picklabel{margin-top:12px;display:flex;align-items:baseline;gap:6px;font-size:12px;font-weight:800;color:var(--ink2)}
+.picklabel small{font-size:11px;font-weight:600;color:var(--muted)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mchip{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:48px;min-width:44px;max-width:100%;padding:6px 12px;border-radius:14px;border:1.5px solid var(--sage-line);background:var(--sage-mist);color:var(--sage-deep);cursor:pointer;text-align:left;touch-action:manipulation;font-family:inherit}
+.mchip:active{transform:scale(.98)}
+.mchip b{font-size:13.5px;font-weight:800;letter-spacing:-0.02em;line-height:1.3}
+.mchip small{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.3;max-width:158px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:6px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;-webkit-user-select:none;user-select:none}
+.chk input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--sage)}
+
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;top:calc(12px + var(--sat));transform:translate(-50%,-16px);max-width:calc(100vw - 32px);width:max-content;background:#1E2422;color:#fff;font-size:13px;font-weight:700;line-height:1.45;padding:10px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;word-break:keep-all}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -244,9 +277,9 @@ details[open] .chev{transform:rotate(180deg)}
 
 /* ============================================================
    필라테스 시간 조율 — 단일 파일 정적 웹앱
-   · 선생님 화면(기본): 시간표 편집 + 확정 회원 메모(localStorage)
+   · 선생님 화면(기본): 시간표 편집 + 회원 명단 + 확정 회원 메모(localStorage)
    · 회원 화면(#s=...): 열린 시간만 표시 → 신청 문구 복사
-   · 확정 회원 이름은 공유 링크(#s=)에 절대 담지 않는다.
+   · 확정 회원 이름과 회원 명단은 공유 링크(#s=)에 절대 담지 않는다.
    ============================================================ */
 
 const LS_KEY = 'pilates-scheduler:v1';
@@ -397,6 +430,7 @@ function newState() {
     end: 21,
     slots: {},
     recentNames: [],
+    members: [],
     example: false
   };
 }
@@ -416,6 +450,12 @@ function clampInt(v, lo, hi, fb) {
   if (!isFinite(v)) return fb;
   v = Math.round(v);
   return Math.max(lo, Math.min(hi, v));
+}
+
+function parseRemaining(v) {
+  if (typeof v === 'number' && isFinite(v)) return Math.max(0, Math.min(999, Math.round(v)));
+  if (typeof v === 'string' && /^\s*\d{1,4}\s*$/.test(v)) return Math.max(0, Math.min(999, parseInt(v, 10)));
+  return null;
 }
 
 function sanitizeState(raw) {
@@ -447,6 +487,27 @@ function sanitizeState(raw) {
   }
   if (Array.isArray(raw.recentNames)) {
     st.recentNames = raw.recentNames.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 6);
+  }
+  if (Array.isArray(raw.members)) {
+    const seenName = Object.create(null);
+    const seenId = Object.create(null);
+    for (const mm of raw.members) {
+      if (!mm || typeof mm !== 'object') continue;
+      const nm = typeof mm.name === 'string' ? mm.name.trim().slice(0, 20) : '';
+      if (!nm || seenName[nm] || st.members.length >= 80) continue;
+      let id = (typeof mm.id === 'string' && /^[A-Za-z0-9_-]{1,24}$/.test(mm.id)) ? mm.id : '';
+      if (!id || seenId[id]) {
+        do { id = 'm' + Math.floor(Math.random() * 2147483647).toString(36); } while (seenId[id]);
+      }
+      seenName[nm] = true;
+      seenId[id] = true;
+      st.members.push({
+        id: id,
+        name: nm,
+        memo: typeof mm.memo === 'string' ? mm.memo.trim().slice(0, 60) : '',
+        remaining: parseRemaining(mm.remaining)
+      });
+    }
   }
   st.example = !!raw.example;
   return st;
@@ -499,6 +560,51 @@ function counts() {
   }
   const total = vd.length * Math.max(0, state.end - state.start);
   return { open: open, booked: booked, closed: total - open - booked, total: total };
+}
+
+function assignedCount(name) {
+  let n = 0;
+  const slots = state.slots || {};
+  for (const k in slots) {
+    const sl = slots[k];
+    if (sl && sl.state === 'booked' && sl.name === name) n++;
+  }
+  return n;
+}
+
+function newMemberId() {
+  let id;
+  do { id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  while (state.members.some(function (m) { return m.id === id; }));
+  return id;
+}
+
+function memberIndexById(id) {
+  for (let i = 0; i < state.members.length; i++) if (state.members[i].id === id) return i;
+  return -1;
+}
+
+function hasMemberName(name, exceptId) {
+  return state.members.some(function (m) { return m.name === name && m.id !== exceptId; });
+}
+
+function addRecentName(name) {
+  state.recentNames = [name].concat(state.recentNames.filter(function (n) { return n !== name; })).slice(0, 6);
+}
+
+function parseRemainingText(txt) {
+  const s = String(txt == null ? '' : txt).trim();
+  if (s === '') return { ok: true, value: null };
+  if (!/^\d{1,4}$/.test(s)) return { ok: false, value: null };
+  return { ok: true, value: Math.max(0, Math.min(999, parseInt(s, 10))) };
+}
+
+function rosterSummaryText() {
+  const list = state.members;
+  if (!list.length) return '아직 없음';
+  let remAny = false, remSum = 0;
+  for (const m of list) if (m.remaining !== null && m.remaining !== undefined) { remAny = true; remSum += m.remaining; }
+  return list.length + '명' + (remAny ? ' · 잔여 ' + remSum + '회' : '');
 }
 
 function dayRangeText() {
@@ -666,7 +772,7 @@ function renderTeacherInto(app) {
     : '';
 
   const hint = ui.mode === 'book'
-    ? '칸을 탭해 <b>확정 회원 이름</b>을 적어요. 확정한 칸은 회원 화면에서 자동으로 빠져요.'
+    ? '칸을 탭해 <b>확정 회원 이름</b>을 적어요. 회원 명단에 등록한 회원은 시트에서 탭 한 번으로 확정해요. 확정한 칸은 회원 화면에서 자동으로 빠져요.'
     : '칸을 탭하면 <b>열림 ↔ 닫힘</b>이 바뀌어요. 회원 화면에는 <b>열림</b> 칸만 보여요.';
 
   const settingsHtml =
@@ -723,6 +829,7 @@ function renderTeacherInto(app) {
       '</header>' +
       exampleHtml +
       settingsHtml +
+      membersCardHtml() +
       '<section class="card schedule">' +
         '<div class="sec-head">' +
           '<h2>시간표</h2>' +
@@ -774,6 +881,71 @@ function renderTeacherInto(app) {
     '</div>';
 
   document.title = (c.studio || CODEC_DEFAULTS.studio) + ' · 선생님';
+}
+
+function membersCardHtml() {
+  const list = state.members || [];
+  const d = ui.memDraft;
+  const rows = list.map(function (m) {
+    const n = assignedCount(m.name);
+    const hasRem = m.remaining !== null && m.remaining !== undefined;
+    const meta = m.memo ? '<span class="m-meta">' + esc(m.memo) + '</span>' : '';
+    const rem = hasRem
+      ? '<div class="m-rem">' +
+          '<span class="m-remcap">잔여 횟수</span>' +
+          '<button type="button" class="m-step" data-act="member-dec" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 잔여 횟수 1회 빼기">−1</button>' +
+          '<span class="m-remtxt">' + m.remaining + '회</span>' +
+          '<button type="button" class="m-step" data-act="member-inc" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 잔여 횟수 1회 더하기">+1</button>' +
+        '</div>'
+      : '';
+    return '<li class="m-row" data-member-id="' + esc(m.id) + '" data-member-name="' + esc(m.name) + '">' +
+      '<button type="button" class="m-main" data-act="member-edit" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 정보 수정">' +
+        '<span class="m-top"><span class="m-name">' + esc(m.name) + '</span>' +
+          '<span class="m-badge' + (n ? '' : ' zero') + '">이번 주 ' + n + '회</span>' +
+          '<span class="m-edit-hint" aria-hidden="true">✎</span></span>' +
+        meta +
+      '</button>' + rem +
+    '</li>';
+  }).join('');
+
+  const listHtml = list.length
+    ? '<ul class="ml" id="memberList">' + rows + '</ul>'
+    : '<p class="emptyline" id="memberEmpty">아직 등록된 회원이 없어요. 이름을 적어 추가하면 「확정 회원」 시트에서 탭 한 번으로 확정할 수 있어요.</p>';
+
+  const bulk = ui.bulkOpen
+    ? '<div class="bulk" id="memBulkBox">' +
+        '<label class="field"><span>이름 목록 <small>(쉼표 또는 줄바꿈)</small></span>' +
+          '<textarea id="memBulk" placeholder="김서연, 이지수, 박민수" autocomplete="off">' + esc(ui.bulkText) + '</textarea></label>' +
+        '<button type="button" class="btn soft block" data-act="member-bulk-add">목록 한 번에 추가</button>' +
+      '</div>'
+    : '';
+
+  return '<section class="card" id="membersCard">' +
+    '<details class="set" id="memDetails"' + (ui.membersOpen ? ' open' : '') + '>' +
+      '<summary>' +
+        '<span class="sum-ico" aria-hidden="true">👥</span>' +
+        '<span class="sum-title">회원 명단</span>' +
+        '<span class="sum-val" id="memSummary">' + esc(rosterSummaryText()) + '</span>' +
+        '<span class="chev" aria-hidden="true">▾</span>' +
+      '</summary>' +
+      '<div class="set-body">' +
+        '<div class="mem-add">' +
+          '<label class="field"><span>이름 <em>*</em></span>' +
+            '<input id="memName" type="text" value="' + esc(d.name) + '" maxlength="20" placeholder="예: 김서연" autocomplete="off" enterkeyhint="next"></label>' +
+          '<div class="two">' +
+            '<label class="field"><span>메모 <small>(선택)</small></span>' +
+              '<input id="memMemo" type="text" value="' + esc(d.memo) + '" maxlength="60" placeholder="주 2회 · 오전 선호" autocomplete="off"></label>' +
+            '<label class="field"><span>잔여 횟수 <small>(선택)</small></span>' +
+              '<input id="memRem" type="text" inputmode="numeric" value="' + esc(d.rem) + '" maxlength="4" placeholder="예: 8" autocomplete="off"></label>' +
+          '</div>' +
+          '<button type="button" class="btn primary block" data-act="member-add">＋ 회원 추가</button>' +
+          '<button type="button" class="btn text block" data-act="member-bulk-toggle" aria-expanded="' + (ui.bulkOpen ? 'true' : 'false') + '">' + (ui.bulkOpen ? '여러 명 한 번에 추가 접기 ▴' : '여러 명 한 번에 추가 ▾') + '</button>' +
+          bulk +
+        '</div>' +
+        listHtml +
+      '</div>' +
+    '</details>' +
+  '</section>';
 }
 
 function sharePanelHtml() {
@@ -876,16 +1048,29 @@ function renderSheet() {
     const p = ui.sheet.key.split('-').map(Number);
     const cur = state.slots[ui.sheet.key];
     const curTxt = cur && cur.state === 'open' ? '지금 열림' : cur && cur.state === 'booked' ? '지금 확정됨' : '지금 닫힘';
+    const roster = state.members || [];
+    const rosterHtml = roster.length
+      ? '<p class="picklabel">회원 명단 <small>탭하면 바로 확정</small></p>' +
+        '<div class="mchips" id="rosterChips">' + roster.map(function (m) {
+          const n = assignedCount(m.name);
+          const hasRem = m.remaining !== null && m.remaining !== undefined;
+          const hint = '이번 주 ' + n + '회' + (m.memo ? ' · ' + m.memo : '') + (hasRem ? ' · 잔여 ' + m.remaining + '회' : '');
+          return '<button type="button" class="mchip" data-act="pickmember" data-name="' + esc(m.name) + '" aria-label="' + esc(m.name + '으로 바로 확정 · ' + hint) + '">' +
+            '<b>' + esc(m.name) + '</b><small>' + esc(hint) + '</small></button>';
+        }).join('') + '</div>'
+      : '';
     const chips = state.recentNames.length
-      ? '<div class="namechips">' + state.recentNames.map(function (n) {
+      ? '<p class="picklabel">최근 입력한 이름 <small>탭하면 이름 채우기</small></p><div class="namechips">' + state.recentNames.map(function (n) {
           return '<button type="button" class="namechip" data-act="pickname" data-name="' + esc(n) + '">' + esc(n) + '</button>';
         }).join('') + '</div>'
       : '';
     html =
       '<h3>확정 회원 입력</h3>' +
       '<p class="sheet-sub">' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]) + ' · ' + state.duration + '분 수업 · ' + curTxt + '</p>' +
-      '<label class="field"><span>회원 이름</span>' +
+      rosterHtml +
+      '<label class="field"><span>회원 이름 (직접 입력)</span>' +
         '<input id="slotName" type="text" value="' + esc(ui.sheet.name || '') + '" placeholder="예: 김서연" maxlength="20" autocomplete="off" enterkeyhint="done"></label>' +
+      '<label class="chk"><input type="checkbox" id="slotAddMember"' + (ui.sheet.addMember ? ' checked' : '') + '><span>이 이름을 「회원 명단」에도 추가</span></label>' +
       chips +
       '<div class="stack">' +
         '<button type="button" class="btn primary block" data-act="slot-save">✓ 확정 저장</button>' +
@@ -899,8 +1084,8 @@ function renderSheet() {
     const cnt = counts();
     html =
       '<h3>백업 / 복원</h3>' +
-      '<p class="sheet-sub">설정과 확정 회원 이름을 JSON 파일로 저장하거나 되돌릴 수 있어요. 이 기기(브라우저)에만 보관돼요.</p>' +
-      '<p class="sp-note">지금: 열림 ' + cnt.open + '칸 · 확정 ' + cnt.booked + '칸 · ' + esc(dayRangeText() + ' ' + hhmm(state.start) + '~' + hhmm(state.end)) + '</p>' +
+      '<p class="sheet-sub">설정, 회원 명단, 확정 회원 이름을 JSON 파일로 저장하거나 되돌릴 수 있어요. 이 기기(브라우저)에만 보관돼요.</p>' +
+      '<p class="sp-note">지금: 열림 ' + cnt.open + '칸 · 확정 ' + cnt.booked + '칸 · 회원 ' + state.members.length + '명 · ' + esc(dayRangeText() + ' ' + hhmm(state.start) + '~' + hhmm(state.end)) + '</p>' +
       '<div class="stack">' +
         '<button type="button" class="btn primary block" data-act="backup-download">⬇️ 백업 파일 내려받기 (.json)</button>' +
         '<label class="btn ghost block" for="restoreFile">📤 백업 파일 불러오기</label>' +
@@ -911,6 +1096,26 @@ function renderSheet() {
         '<button type="button" class="btn text danger" data-act="wipe-ask">저장된 내용 모두 지우기</button>' +
         '<button type="button" class="btn text" data-act="close-sheet">닫기</button>' +
       '</div>';
+  } else if (ui.sheet.type === 'member') {
+    const mi = memberIndexById(ui.sheet.id);
+    const mm = mi >= 0 ? state.members[mi] : null;
+    if (mm) {
+      html =
+        '<h3>회원 정보 수정</h3>' +
+        '<p class="sheet-sub">이름을 바꾸면 시간표에 확정된 이 회원의 이름도 함께 바뀌어요.</p>' +
+        '<label class="field"><span>이름 <em>*</em></span>' +
+          '<input id="mEditName" type="text" value="' + esc(ui.sheet.name) + '" maxlength="20" autocomplete="off" placeholder="예: 김서연"></label>' +
+        '<label class="field"><span>메모 <small>(선택)</small></span>' +
+          '<input id="mEditMemo" type="text" value="' + esc(ui.sheet.memo) + '" maxlength="60" autocomplete="off" placeholder="주 2회 · 오전 선호"></label>' +
+        '<label class="field"><span>잔여 횟수 <small>(선택)</small></span>' +
+          '<input id="mEditRem" type="text" inputmode="numeric" value="' + esc(ui.sheet.rem) + '" maxlength="4" autocomplete="off" placeholder="비워 두면 표시 안 함"></label>' +
+        '<p class="sp-note">이번 주 배정 ' + assignedCount(mm.name) + '회 · 잔여 횟수를 비우면 명단에 표시되지 않아요.</p>' +
+        '<div class="stack">' +
+          '<button type="button" class="btn primary block" data-act="member-save">✓ 저장</button>' +
+          '<button type="button" class="btn text danger" data-act="member-delete-ask">명단에서 삭제</button>' +
+          '<button type="button" class="btn text" data-act="close-sheet">취소</button>' +
+        '</div>';
+    }
   } else if (ui.sheet.type === 'confirm') {
     html =
       '<h3>' + esc(ui.sheet.title || '확인') + '</h3>' +
@@ -924,6 +1129,9 @@ function renderSheet() {
   if (ui.sheet.type === 'slot') {
     const el = document.getElementById('slotName');
     if (el) setTimeout(function () { try { el.focus({ preventScroll: true }); el.select(); } catch (e) {} }, 60);
+  } else if (ui.sheet.type === 'member') {
+    const me = document.getElementById('mEditName');
+    if (me) setTimeout(function () { try { me.focus({ preventScroll: true }); me.select(); } catch (e) {} }, 60);
   }
 }
 
@@ -981,7 +1189,7 @@ function onCellTap(key) {
 
 function openSlotSheet(key) {
   const cur = state.slots[key];
-  ui.sheet = { type: 'slot', key: key, name: cur && cur.state === 'booked' ? (cur.name || '') : '' };
+  ui.sheet = { type: 'slot', key: key, name: cur && cur.state === 'booked' ? (cur.name || '') : '', addMember: false };
   renderSheet();
 }
 
@@ -996,12 +1204,17 @@ function slotSave() {
     return;
   }
   state.slots[key] = { state: 'booked', name: name.slice(0, 20) };
-  state.recentNames = [name].concat(state.recentNames.filter(function (n) { return n !== name; })).slice(0, 6);
+  addRecentName(name.slice(0, 20));
+  let addedToRoster = false;
+  if (ui.sheet.addMember && !hasMemberName(name.slice(0, 20))) {
+    state.members.push({ id: newMemberId(), name: name.slice(0, 20), memo: '', remaining: null });
+    addedToRoster = true;
+  }
   ui.sheet = null;
   saveState();
   render();
   const p = key.split('-').map(Number);
-  toast('확정: ' + name + ' · ' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]));
+  toast('확정: ' + name + ' · ' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]) + (addedToRoster ? ' · 명단에 추가' : ''));
 }
 
 function slotSetOpen() {
@@ -1066,7 +1279,7 @@ function onQuick(q) {
   if (q === 'clear') {
     const cnt = counts();
     if (cnt.booked > 0) {
-      ui.sheet = { type: 'confirm', title: '모든 칸을 닫을까요?', body: '열림 ' + cnt.open + '칸과 확정 ' + cnt.booked + '칸(회원 이름 포함)이 모두 지워져요.', yesLabel: '전체 닫기', tone: 'danger', onYes: 'clear-all' };
+      ui.sheet = { type: 'confirm', title: '모든 칸을 닫을까요?', body: '열림 ' + cnt.open + '칸과 확정 ' + cnt.booked + '칸(회원 이름 포함)이 모두 지워져요. 회원 명단은 그대로 남아요.', yesLabel: '전체 닫기', tone: 'danger', onYes: 'clear-all' };
       renderSheet();
     } else {
       applyClearAll();
@@ -1111,11 +1324,157 @@ function onClearExample() {
   toast('빈 시간표로 시작해요. 칸을 탭해서 빈 시간을 열어 보세요.');
 }
 
+/* ---------- roster actions (localStorage only, never shared) ---------- */
+function addMemberFromForm() {
+  const name = String(ui.memDraft.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (!name) { toast('회원 이름을 입력해 주세요.'); const el = document.getElementById('memName'); if (el) el.focus(); return; }
+  if (hasMemberName(name)) { toast('이미 명단에 있는 이름이에요.'); const el = document.getElementById('memName'); if (el) el.focus(); return; }
+  if (state.members.length >= 80) { toast('명단은 80명까지 등록할 수 있어요.'); return; }
+  const rem = parseRemainingText(ui.memDraft.rem);
+  if (!rem.ok) { toast('잔여 횟수는 숫자로 적어 주세요.'); const el = document.getElementById('memRem'); if (el) el.focus(); return; }
+  state.members.push({
+    id: newMemberId(),
+    name: name,
+    memo: String(ui.memDraft.memo || '').trim().slice(0, 60),
+    remaining: rem.value
+  });
+  ui.memDraft = { name: '', memo: '', rem: '' };
+  saveState();
+  render();
+  toast('명단에 추가했어요: ' + name + (rem.value !== null ? ' · 잔여 ' + rem.value + '회' : ''));
+}
+
+function bulkAddMembers() {
+  const raw = String(ui.bulkText || '');
+  const parts = raw.split(/[,\n\r，、;；]+/).map(function (s) { return s.trim().replace(/\s+/g, ' ').slice(0, 20); }).filter(Boolean);
+  let added = 0, dup = 0, over = 0;
+  for (const nm of parts) {
+    if (hasMemberName(nm)) { dup++; continue; }
+    if (state.members.length >= 80) { over++; continue; }
+    state.members.push({ id: newMemberId(), name: nm, memo: '', remaining: null });
+    added++;
+  }
+  if (!added) {
+    toast(parts.length ? (over ? '명단은 80명까지 등록할 수 있어요.' : '이미 명단에 있는 이름이에요.') : '추가할 이름을 입력해 주세요.');
+    return;
+  }
+  ui.bulkText = '';
+  ui.bulkOpen = false;
+  saveState();
+  render();
+  let msg = added + '명을 한 번에 추가했어요';
+  if (dup) msg += ' · 중복 ' + dup + '명 건너뜀';
+  if (over) msg += ' · ' + over + '명은 80명 제한';
+  toast(msg);
+}
+
+function openMemberEdit(id) {
+  const i = memberIndexById(id);
+  if (i < 0) return;
+  const m = state.members[i];
+  ui.sheet = {
+    type: 'member',
+    id: m.id,
+    name: m.name,
+    memo: m.memo || '',
+    rem: (m.remaining === null || m.remaining === undefined) ? '' : String(m.remaining)
+  };
+  renderSheet();
+}
+
+function memberEditSave() {
+  if (!ui.sheet || ui.sheet.type !== 'member') return;
+  const i = memberIndexById(ui.sheet.id);
+  if (i < 0) { ui.sheet = null; renderSheet(); return; }
+  const m = state.members[i];
+  const name = String(ui.sheet.name || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (!name) { toast('회원 이름을 입력해 주세요.'); const el = document.getElementById('mEditName'); if (el) el.focus(); return; }
+  if (hasMemberName(name, m.id)) { toast('이미 명단에 있는 이름이에요.'); const el = document.getElementById('mEditName'); if (el) el.focus(); return; }
+  const rem = parseRemainingText(ui.sheet.rem);
+  if (!rem.ok) { toast('잔여 횟수는 숫자로 적어 주세요.'); const el = document.getElementById('mEditRem'); if (el) el.focus(); return; }
+  const oldName = m.name;
+  if (oldName !== name) {
+    for (const k in state.slots) {
+      const sl = state.slots[k];
+      if (sl && sl.state === 'booked' && sl.name === oldName) sl.name = name;
+    }
+    state.recentNames = state.recentNames.map(function (n) { return n === oldName ? name : n; });
+    state.recentNames = state.recentNames.filter(function (n, idx, arr) { return arr.indexOf(n) === idx; });
+  }
+  m.name = name;
+  m.memo = String(ui.sheet.memo || '').trim().slice(0, 60);
+  m.remaining = rem.value;
+  ui.sheet = null;
+  saveState();
+  render();
+  toast('회원 정보를 저장했어요: ' + name);
+}
+
+function askDeleteMember() {
+  if (!ui.sheet || ui.sheet.type !== 'member') return;
+  const i = memberIndexById(ui.sheet.id);
+  if (i < 0) return;
+  const m = state.members[i];
+  const n = assignedCount(m.name);
+  ui.sheet = {
+    type: 'confirm',
+    title: '「' + m.name + '」 님을 명단에서 삭제할까요?',
+    body: n ? ('시간표에 확정된 ' + n + '칸은 그대로 남아요. 명단에서만 빠져요.')
+            : '아직 확정된 시간은 없어요. 명단에서만 빠져요.',
+    yesLabel: '명단에서 삭제',
+    tone: 'danger',
+    onYes: 'member-delete',
+    targetId: m.id
+  };
+  renderSheet();
+}
+
+function applyMemberDelete() {
+  if (!ui.sheet || ui.sheet.type !== 'confirm') return;
+  const id = ui.sheet.targetId;
+  const i = memberIndexById(id);
+  let nm = '';
+  if (i >= 0) { nm = state.members[i].name; state.members.splice(i, 1); }
+  ui.sheet = null;
+  saveState();
+  render();
+  toast((nm ? nm + ' 님을 ' : '') + '명단에서 삭제했어요. 시간표의 확정 기록은 그대로예요.');
+}
+
+function stepRemaining(id, delta) {
+  const i = memberIndexById(id);
+  if (i < 0) return;
+  const m = state.members[i];
+  if (m.remaining === null || m.remaining === undefined) return;
+  const next = m.remaining + delta;
+  if (next < 0) { toast(m.name + ' · 잔여 횟수가 이미 0회예요.'); return; }
+  if (next > 999) return;
+  m.remaining = next;
+  saveState();
+  render();
+  toast(m.name + ' · 잔여 ' + next + '회');
+}
+
+function pickMemberForSlot(name) {
+  if (!ui.sheet || ui.sheet.type !== 'slot') return;
+  const key = ui.sheet.key;
+  const nm = String(name || '').trim().slice(0, 20);
+  if (!nm) return;
+  state.slots[key] = { state: 'booked', name: nm };
+  addRecentName(nm);
+  ui.sheet = null;
+  saveState();
+  render();
+  const p = key.split('-').map(Number);
+  toast('확정: ' + nm + ' · ' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]));
+}
+
 function onConfirmYes() {
   if (!ui.sheet || ui.sheet.type !== 'confirm') return;
   const y = ui.sheet.onYes;
   if (y === 'clear-all') applyClearAll();
   else if (y === 'apply-example') applyExampleNow();
+  else if (y === 'member-delete') applyMemberDelete();
   else if (y === 'wipe') {
     state = applyExample(newState());
     saveState();
@@ -1215,15 +1574,19 @@ function handleRestoreFile(file) {
     try {
       const data = JSON.parse(String(reader.result));
       const raw = (data && data.app === 'pilates-scheduler' && data.state) ? data.state : data;
+      if (raw && typeof raw === 'object' && !Array.isArray(raw.members) && data && Array.isArray(data.members)) raw.members = data.members;
       const st = sanitizeState(raw);
       if (!st) throw new Error('bad');
       state = st;
       ui.sheet = null;
       ui.shareOpen = false;
       ui.shareCopied = false;
+      ui.memDraft = { name: '', memo: '', rem: '' };
+      ui.bulkText = '';
+      ui.bulkOpen = false;
       saveState();
       render();
-      toast('백업을 불러왔어요 ✓ 열림 ' + counts().open + '칸');
+      toast('백업을 불러왔어요 ✓ 열림 ' + counts().open + '칸 · 회원 ' + state.members.length + '명');
     } catch (e) {
       toast('백업 파일을 읽을 수 없어요. 이 앱에서 내려받은 JSON인지 확인해 주세요.');
     }
@@ -1323,10 +1686,19 @@ document.addEventListener('click', function (e) {
       }
       break;
     }
+    case 'pickmember': pickMemberForSlot(el.dataset.name); break;
+    case 'member-add': addMemberFromForm(); break;
+    case 'member-bulk-toggle': ui.bulkOpen = !ui.bulkOpen; render(); break;
+    case 'member-bulk-add': bulkAddMembers(); break;
+    case 'member-edit': openMemberEdit(el.dataset.id); break;
+    case 'member-dec': stepRemaining(el.dataset.id, -1); break;
+    case 'member-inc': stepRemaining(el.dataset.id, 1); break;
+    case 'member-save': memberEditSave(); break;
+    case 'member-delete-ask': askDeleteMember(); break;
     case 'backup-download': downloadBackup(); break;
     case 'backup-copy': copyBackupJson(); break;
     case 'wipe-ask':
-      ui.sheet = { type: 'confirm', title: '저장된 내용을 모두 지울까요?', body: '이 기기에 저장된 설정과 확정 회원 이름이 모두 사라지고, 처음 상태(예시 시간표)로 돌아가요.', yesLabel: '모두 지우기', tone: 'danger', onYes: 'wipe' };
+      ui.sheet = { type: 'confirm', title: '저장된 내용을 모두 지울까요?', body: '이 기기에 저장된 설정, 회원 명단, 확정 회원 이름이 모두 사라지고, 처음 상태(예시 시간표)로 돌아가요.', yesLabel: '모두 지우기', tone: 'danger', onYes: 'wipe' };
       renderSheet();
       break;
     case 'confirm-yes': onConfirmYes(); break;
@@ -1340,6 +1712,13 @@ document.addEventListener('click', function (e) {
 document.addEventListener('input', function (e) {
   const t = e.target;
   if (!t) return;
+  if (t.id === 'memName') { ui.memDraft.name = t.value; return; }
+  if (t.id === 'memMemo') { ui.memDraft.memo = t.value; return; }
+  if (t.id === 'memRem') { ui.memDraft.rem = t.value.replace(/[^\d]/g, '').slice(0, 4); if (t.value !== ui.memDraft.rem) t.value = ui.memDraft.rem; return; }
+  if (t.id === 'memBulk') { ui.bulkText = t.value; return; }
+  if (t.id === 'mEditName' && ui.sheet && ui.sheet.type === 'member') { ui.sheet.name = t.value; return; }
+  if (t.id === 'mEditMemo' && ui.sheet && ui.sheet.type === 'member') { ui.sheet.memo = t.value; return; }
+  if (t.id === 'mEditRem' && ui.sheet && ui.sheet.type === 'member') { ui.sheet.rem = t.value.replace(/[^\d]/g, '').slice(0, 4); if (t.value !== ui.sheet.rem) t.value = ui.sheet.rem; return; }
   if (t.id === 'mName') { ui.member.name = t.value; ui.member.copied = false; patchMember(); return; }
   if (t.id === 'mMemo') { ui.member.memo = t.value; ui.member.copied = false; patchMember(); return; }
   if (t.id === 'slotName') { if (ui.sheet && ui.sheet.type === 'slot') ui.sheet.name = t.value; return; }
@@ -1356,6 +1735,7 @@ document.addEventListener('input', function (e) {
 document.addEventListener('change', function (e) {
   const t = e.target;
   if (!t || !t.dataset) return;
+  if (t.id === 'slotAddMember') { if (ui.sheet && ui.sheet.type === 'slot') ui.sheet.addMember = !!t.checked; return; }
   if (t.dataset.set === 'start') {
     let v = Number(t.value);
     if (!isFinite(v)) return;
@@ -1379,12 +1759,16 @@ document.addEventListener('change', function (e) {
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape' && ui.sheet) { closeSheet(); return; }
-  if (e.key === 'Enter' && e.target && e.target.id === 'slotName') { e.preventDefault(); slotSave(); }
+  const tid = e.target && e.target.id;
+  if (e.key === 'Enter' && tid === 'slotName') { e.preventDefault(); slotSave(); return; }
+  if (e.key === 'Enter' && tid === 'memName') { e.preventDefault(); addMemberFromForm(); return; }
+  if (e.key === 'Enter' && tid === 'mEditName') { e.preventDefault(); memberEditSave(); return; }
 });
 
 document.addEventListener('toggle', function (e) {
   const t = e.target;
   if (t && t.id === 'setDetails') ui.settingsOpen = t.open;
+  if (t && t.id === 'memDetails') ui.membersOpen = t.open;
 }, true);
 
 window.addEventListener('hashchange', route);
@@ -1401,7 +1785,11 @@ window.addEventListener('hashchange', route);
     member: memberBlank(),
     vm: null,
     invalid: false,
-    settingsOpen: false
+    settingsOpen: false,
+    membersOpen: false,
+    memDraft: { name: '', memo: '', rem: '' },
+    bulkOpen: false,
+    bulkText: ''
   };
   const stored = loadState();
   if (stored) state = stored;
