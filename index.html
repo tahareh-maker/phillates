@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="필라테스 수업 시간을 공유 링크로 간편하게 조율하는 도우미">
+<title>필라테스 시간 조율</title>
+<style>
+:root{
+  --bg:#F7F6F2;
+  --card:#FFFFFF;
+  --ink:#1E2422;
+  --ink2:#46504B;
+  --muted:#6F7772;
+  --line:#E6E3DA;
+  --line-soft:#EFECE5;
+  --sage:#3A6B62;
+  --sage-dark:#2C544D;
+  --sage-deep:#244640;
+  --sage-soft:#E4EEEA;
+  --sage-mist:#F1F6F4;
+  --sage-line:#C9DBD5;
+  --terra:#C47448;
+  --terra-deep:#A8582E;
+  --terra-soft:#F8ECE3;
+  --danger:#A6493C;
+  --shadow:0 1px 2px rgba(24,34,29,.04), 0 10px 28px rgba(24,34,29,.05);
+  --radius:20px;
+  --sab:env(safe-area-inset-bottom, 0px);
+  --sat:env(safe-area-inset-top, 0px);
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;letter-spacing:-0.01em}
+[hidden]{display:none !important}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--sage);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+
+/* ---------- layout ---------- */
+.page{max-width:560px;margin:0 auto;padding:0 10px calc(120px + var(--sab))}
+.page.member{padding-bottom:calc(150px + var(--sab))}
+
+/* ---------- hero ---------- */
+.hero{display:flex;gap:12px;align-items:center;padding:calc(20px + var(--sat)) 4px 16px}
+.hero-mark{width:44px;height:44px;flex:none;border-radius:15px;background:var(--sage-soft);color:var(--sage);display:flex;align-items:center;justify-content:center}
+.hero-mark svg{width:25px;height:25px}
+.hero-txt{min-width:0}
+.kicker{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.01em;color:var(--sage)}
+.hero h1{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;word-break:keep-all}
+.meta{margin-top:3px;font-size:12.5px;color:var(--muted);font-weight:600;word-break:keep-all}
+
+/* ---------- callout ---------- */
+.callout{background:#FDF8EF;border:1px solid #EEDFC8;border-radius:18px;padding:14px;margin-bottom:12px;color:#5C4A2E}
+.callout-t{display:flex;align-items:center;gap:6px;font-size:14px;color:#49391F}
+.callout-t b{font-weight:800;letter-spacing:-0.02em}
+.callout p{margin-top:5px;font-size:12.5px;line-height:1.55;word-break:keep-all}
+.callout .steps{margin-top:7px;font-size:12px;font-weight:700;color:#7A6238;line-height:1.6}
+.callout .btn{margin-top:11px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px;margin-bottom:12px}
+.card.schedule{padding:14px 8px 12px}
+.card.schedule .sec-head,.card.schedule .hint,.card.schedule .legend,.card.schedule .tools{margin-left:6px;margin-right:6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec-head h2{font-size:16px;font-weight:800;letter-spacing:-0.02em}
+.sec-stat{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:600}
+.sec-stat b{color:var(--sage-dark);font-weight:800}
+.emptyline{margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+
+/* ---------- settings ---------- */
+details.set summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:48px}
+details.set summary::-webkit-details-marker{display:none}
+.sum-ico{width:34px;height:34px;flex:none;border-radius:11px;background:var(--sage-mist);display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.sum-title{font-size:15px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+.sum-val{margin-left:auto;font-size:11.5px;color:var(--muted);text-align:right;line-height:1.35;font-weight:600}
+.chev{color:var(--muted);font-size:12px;flex:none;transition:transform .15s}
+details[open] .chev{transform:rotate(180deg)}
+.set-body{margin-top:6px;padding-top:2px;border-top:1px solid var(--line-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two > *{min-width:0}
+
+/* ---------- fields ---------- */
+.field{display:block;margin-top:12px;min-width:0}
+.field > span{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.field em{color:var(--terra-deep);font-style:normal;font-weight:800}
+.field input,.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:13px;background:#FCFBF8;padding:10px 12px;font-family:inherit;font-size:16px;color:var(--ink);letter-spacing:-0.01em;outline:none}
+.field input:focus,.field select:focus{border-color:var(--sage);background:#fff;box-shadow:0 0 0 3px rgba(58,107,98,.12)}
+.field input::placeholder{color:#A8A69E;font-weight:500}
+.field select{appearance:auto;-webkit-appearance:auto;height:48px;padding:0 10px}
+
+/* ---------- segmented ---------- */
+.seg{display:flex;background:#EEECE6;border-radius:13px;padding:3px;gap:3px}
+.seg button{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;background:transparent;font-size:13.5px;font-weight:800;color:var(--ink2);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 4px;letter-spacing:-0.02em;white-space:nowrap;touch-action:manipulation}
+.seg button.on{background:#fff;color:var(--sage-dark);box-shadow:0 1px 3px rgba(24,34,29,.12), 0 0 0 1px rgba(24,34,29,.04)}
+.seg.mini button{font-size:12.5px;min-height:47px}
+.modebar{margin-top:10px}
+.seg button[data-act="set-duration"]{min-height:48px}
+
+/* ---------- day picker ---------- */
+.daypick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.daypick button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#FCFBF8;font-size:13.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:0;touch-action:manipulation}
+.daypick button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+
+/* ---------- timetable grid ---------- */
+.hint{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.hint b{color:var(--ink2);font-weight:800}
+.grid-wrap{--tcol:34px;--cgap:4px;margin-top:10px}
+.grid-wrap.seven{--tcol:26px;--cgap:2px}
+.grid{display:grid;grid-template-columns:var(--tcol) repeat(var(--n),minmax(0,1fr));column-gap:var(--cgap);row-gap:5px;align-items:stretch}
+.grid-wrap.seven .grid{row-gap:4px}
+.gh{font-size:12px;font-weight:800;color:var(--ink2);text-align:center;padding:2px 0 4px}
+.tl{font-size:11px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:flex-start;padding-left:2px;font-variant-numeric:tabular-nums;letter-spacing:-0.04em;white-space:nowrap}
+.cell{appearance:none;-webkit-appearance:none;border:1px solid #E9E6DE;background:#F2F0EA;border-radius:11px;min-height:46px;height:46px;width:100%;min-width:0;padding:0 2px;font-size:11.5px;font-weight:800;color:#B4B0A5;letter-spacing:-0.03em;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;cursor:pointer;transition:background .12s,border-color .12s,transform .06s;touch-action:manipulation}
+.cell:active{transform:scale(.95)}
+.cell.open{background:var(--sage-soft);border-color:var(--sage-line);color:var(--sage-dark)}
+.cell.booked{background:var(--sage);border-color:var(--sage);color:#fff}
+.cell .nm{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.grid-wrap.mode-book .cell.closed::before{content:"+";font-size:15px;font-weight:700;color:#B9B5A9;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px;font-size:11.5px;color:var(--muted);font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:12px;height:12px;border-radius:4px;display:inline-block;border:1px solid transparent}
+.sw.open{background:var(--sage-soft);border-color:var(--sage-line)}
+.sw.booked{background:var(--sage)}
+.sw.closed{background:#F2F0EA;border-color:#E9E6DE}
+
+/* ---------- tools ---------- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tool{min-height:50px;border-radius:14px;border:1px solid var(--line);background:#FCFBF8;color:var(--ink);cursor:pointer;padding:6px 10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px;touch-action:manipulation;transition:transform .06s}
+.tool:active{transform:scale(.98)}
+.tool b{font-size:12.5px;font-weight:800;letter-spacing:-0.02em}
+.tool small{font-size:11px;color:var(--muted);font-weight:600}
+.tool.warn b{color:var(--danger)}
+
+/* ---------- booked list ---------- */
+.bl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bl-row{width:100%;display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;border-radius:13px;border:1px solid var(--line-soft);background:#FCFBF8;cursor:pointer;text-align:left;touch-action:manipulation}
+.bdot{width:9px;height:9px;border-radius:50%;background:var(--sage);flex:none}
+.bl-name{font-size:14px;font-weight:800;color:var(--sage-dark);letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bl-when{font-size:12.5px;color:var(--ink2);font-weight:600;white-space:nowrap;flex:none}
+.bl-edit{margin-left:auto;color:var(--muted);font-size:13px;flex:none}
+
+/* ---------- buttons ---------- */
+.btn{appearance:none;-webkit-appearance:none;border:0;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-0.01em;border-radius:14px;min-height:50px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;text-decoration:none;line-height:1.25;transition:transform .06s,background .12s;touch-action:manipulation}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--sage);color:#fff;box-shadow:0 6px 16px rgba(58,107,98,.22)}
+.btn.primary:hover{background:var(--sage-dark)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--sage-soft);color:var(--sage-dark);border:1px solid var(--sage-line)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.text{background:transparent;color:var(--ink2);min-height:44px}
+.btn.text.danger{color:var(--danger)}
+.btn.block{display:flex;width:100%}
+.stack{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.row2{display:flex;gap:8px}
+.row2 .btn{flex:1;min-width:0;font-size:13.5px;padding:0 8px}
+
+/* ---------- share panel ---------- */
+.sharepanel{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.sp-head{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--sage-dark)}
+.sp-head .ok{margin-left:auto;background:var(--sage-soft);color:var(--sage-dark);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.linkbox{margin-top:8px;background:var(--sage-mist);border:1px solid var(--sage-line);border-radius:13px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.55;color:var(--ink2);word-break:break-all;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.sp-note{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.sp-sub{margin-top:11px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.invitebox{margin-top:5px;background:#FCFBF8;border:1px solid var(--line);border-radius:13px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--ink2);white-space:pre-wrap;word-break:break-word;-webkit-user-select:all;user-select:all}
+.sp-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sp-btns .btn{flex:1;min-width:140px;min-height:48px;font-size:13px;padding:0 8px}
+
+/* ---------- member view ---------- */
+.notice{background:var(--sage-mist);border:1px solid var(--sage-line);color:var(--sage-deep);border-radius:16px;padding:11px 14px;font-size:13.5px;font-weight:700;line-height:1.5;margin-bottom:12px;word-break:keep-all}
+.step-head{display:flex;align-items:center;gap:8px}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.step-head h2{font-size:16px;font-weight:800;letter-spacing:-0.02em}
+.step-sub{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.step-sub b{color:var(--ink2)}
+.dayblock{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.dayhead h3{font-size:14.5px;font-weight:800;letter-spacing:-0.01em}
+.dayhead span{font-size:11.5px;color:var(--muted);font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (min-width:480px){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ink);touch-action:manipulation;transition:border-color .12s,background .12s,transform .06s}
+.slot:active{transform:scale(.97)}
+.slot .t{font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1.2}
+.slot .rk{visibility:hidden;font-size:10.5px;font-weight:800;color:#fff;background:var(--terra);border-radius:99px;padding:1px 7px;line-height:1.5;letter-spacing:0;white-space:nowrap}
+.slot.on{border-color:var(--terra);background:var(--terra-soft)}
+.slot.on .rk{visibility:visible}
+.slot.on .t{color:#7E3E1C}
+.msgbox{margin-top:12px;border:1.5px solid var(--line);background:#FCFBF8;border-radius:14px;padding:12px 14px}
+.msgbox.copied{border-color:var(--sage);background:var(--sage-mist)}
+.msgbox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;line-height:1.65;color:var(--ink);-webkit-user-select:text;user-select:text}
+.msgbox pre.ph{color:var(--muted);font-size:13px}
+.copiedline{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--sage-dark)}
+
+/* ---------- bottom bar ---------- */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(24,34,29,.05);padding:10px 10px calc(10px + var(--sab))}
+.bb-inner{max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bb-prev{flex:0 0 auto;min-height:50px;padding:0 13px;font-size:13px;white-space:nowrap}
+.bb-share{flex:1;min-width:0;font-size:14px;white-space:nowrap;padding:0 10px}
+.bb-inner.member{flex-direction:column;align-items:stretch;gap:6px}
+.bb-sum{font-size:12px;color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:17px;padding:0 2px}
+.bb-sum b{color:var(--terra-deep);font-weight:800}
+
+/* ---------- preview bar ---------- */
+.previewbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--ink);color:#fff;padding:calc(8px + var(--sat)) 12px 8px;font-size:12.5px;font-weight:800;margin:0 -10px 10px;border-radius:0 0 14px 14px}
+.pbtn{min-height:44px;border-radius:11px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:12.5px;padding:0 12px;cursor:pointer;white-space:nowrap}
+
+/* ---------- invalid ---------- */
+.invalid{margin-top:22vh;text-align:center;padding:28px 20px}
+.invalid .ico{font-size:34px;line-height:1}
+.invalid h1{font-size:19px;font-weight:800;margin:12px 0 8px;letter-spacing:-0.02em}
+.invalid p{font-size:13.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+
+/* ---------- sheet / modal ---------- */
+.sheet-back{position:fixed;inset:0;background:rgba(22,30,26,.44);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s ease}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(16px + var(--sab));animation:up .2s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.18);-webkit-overflow-scrolling:touch}
+@media(min-width:600px){.sheet-back{align-items:center}.sheet{border-radius:22px;max-width:520px}}
+.sheet h3{font-size:17px;font-weight:800;letter-spacing:-0.02em}
+.sheet-sub{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.namechips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.namechip{min-height:44px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#FCFBF8;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;touch-action:manipulation}
+.sheet-foot{display:flex;flex-direction:column;gap:2px;margin-top:14px;padding-top:8px;border-top:1px solid var(--line-soft)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;top:calc(12px + var(--sat));transform:translate(-50%,-16px);max-width:calc(100vw - 32px);width:max-content;background:#1E2422;color:#fff;font-size:13px;font-weight:700;line-height:1.45;padding:10px 16px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;word-break:keep-all}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheetRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:24px;text-align:center;font-family:sans-serif">이 페이지를 쓰려면 자바스크립트를 켜 주세요.</div></noscript>
+<script>
+'use strict';
+
+/* ============================================================
+   필라테스 시간 조율 — 단일 파일 정적 웹앱
+   · 선생님 화면(기본): 시간표 편집 + 확정 회원 메모(localStorage)
+   · 회원 화면(#s=...): 열린 시간만 표시 → 신청 문구 복사
+   · 확정 회원 이름은 공유 링크(#s=)에 절대 담지 않는다.
+   ============================================================ */
+
+const LS_KEY = 'pilates-scheduler:v1';
+const DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+const DAYS_FULL = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
+const DURATIONS = [30, 50, 60];
+
+const CODEC_DEFAULTS = {
+  studio: '필라테스 시간 조율',
+  period: '매주 고정 시간표',
+  noticeFor: function (d) { return d + '분 수업 기준 · 가능한 시간을 1~3순위로 골라 주세요'; }
+};
+
+/* ===================== CODEC START ===================== */
+/* URL 해시(#s=)용 UTF-8 안전 컴팩트 인코더.
+   바이트 배열:
+     [0] 버전(1)
+     [1] bit0-1 수업길이(30/50/60), bit2 스튜디오 포함, bit3 기간 포함, bit4 안내문구 포함
+     [2] 표시 요일 비트마스크(bit0=월 ... bit6=일)
+     [3] 시작 시각(0-23)
+     [4] 끝 시각(1-24)
+     [문자열] 포함된 것만: 길이(2바이트, 빅엔디언) + UTF-8 바이트
+     [비트맵] 7일 × (끝-시작)칸, 하루 안에서 시각 오름차순, 열림=1
+   기본값과 같은 문자열은 생략한다. 확정(회원 이름)·닫힘 칸은 담지 않는다. */
+function b64uEnc(bytes) {
+  let bin = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  }
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64uDec(str) {
+  if (typeof str !== 'string' || !/^[A-Za-z0-9_-]+$/.test(str)) throw new Error('bad-encoding');
+  let s = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  let bin;
+  try { bin = atob(s); } catch (e) { throw new Error('bad-base64'); }
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function encodeShare(st) {
+  const start = st.start, end = st.end, span = end - start;
+  if (!(start >= 0 && end <= 24 && span > 0)) throw new Error('bad-range');
+  let daysMask = 0;
+  for (let i = 0; i < 7; i++) if (st.days[i]) daysMask |= (1 << i);
+  if (!daysMask) throw new Error('no-days');
+  const durIdx = DURATIONS.indexOf(st.duration);
+  const hasStudio = st.studio !== CODEC_DEFAULTS.studio;
+  const hasPeriod = st.period !== CODEC_DEFAULTS.period;
+  const hasNotice = st.notice !== CODEC_DEFAULTS.noticeFor(st.duration);
+  const enc = new TextEncoder();
+  const out = [];
+  out.push(1);
+  out.push((durIdx < 0 ? 1 : durIdx) | ((hasStudio ? 1 : 0) | (hasPeriod ? 2 : 0) | (hasNotice ? 4 : 0)) << 2);
+  out.push(daysMask);
+  out.push(start);
+  out.push(end);
+  function pushStr(s) {
+    const b = enc.encode(String(s));
+    if (b.length > 65535) throw new Error('too-long');
+    out.push((b.length >> 8) & 255, b.length & 255);
+    for (let i = 0; i < b.length; i++) out.push(b[i]);
+  }
+  if (hasStudio) pushStr(st.studio);
+  if (hasPeriod) pushStr(st.period);
+  if (hasNotice) pushStr(st.notice);
+  const bitLen = 7 * span;
+  const bm = new Uint8Array(Math.ceil(bitLen / 8));
+  for (let d = 0; d < 7; d++) {
+    if (!st.days[d]) continue;
+    for (let h = start; h < end; h++) {
+      const sl = st.slots[d + '-' + h];
+      if (sl && sl.state === 'open') {
+        const idx = d * span + (h - start);
+        bm[idx >> 3] |= 1 << (idx & 7);
+      }
+    }
+  }
+  for (let i = 0; i < bm.length; i++) out.push(bm[i]);
+  return b64uEnc(new Uint8Array(out));
+}
+
+function decodeShare(code) {
+  const b = b64uDec(code);
+  if (b.length < 5 || b[0] !== 1) throw new Error('bad-version');
+  if (b[1] & 0xE0) throw new Error('bad-flags');
+  const durIdx = b[1] & 3;
+  if (durIdx > 2) throw new Error('bad-duration');
+  const duration = DURATIONS[durIdx];
+  const flags = (b[1] >> 2) & 7;
+  if (b[2] & 0x80) throw new Error('bad-days');
+  const daysMask = b[2];
+  if (!daysMask) throw new Error('no-days');
+  const start = b[3], end = b[4];
+  if (!(start < end && end <= 24)) throw new Error('bad-range');
+  const span = end - start;
+  let pos = 5;
+  const dec = new TextDecoder('utf-8', { fatal: true });
+  function readStr() {
+    if (pos + 2 > b.length) throw new Error('bad-string');
+    const len = (b[pos] << 8) | b[pos + 1];
+    pos += 2;
+    if (pos + len > b.length) throw new Error('bad-string');
+    let s;
+    try { s = dec.decode(b.subarray(pos, pos + len)); } catch (e) { throw new Error('bad-utf8'); }
+    pos += len;
+    if (s.length > 400) throw new Error('too-long');
+    return s;
+  }
+  const studio = (flags & 1) ? readStr() : CODEC_DEFAULTS.studio;
+  const period = (flags & 2) ? readStr() : CODEC_DEFAULTS.period;
+  const notice = (flags & 4) ? readStr() : CODEC_DEFAULTS.noticeFor(duration);
+  const bitLen = 7 * span;
+  const byteLen = Math.ceil(bitLen / 8);
+  if (pos + byteLen !== b.length) throw new Error('bad-size');
+  const open = [];
+  for (let d = 0; d < 7; d++) {
+    if (!(daysMask & (1 << d))) continue;
+    for (let hi = 0; hi < span; hi++) {
+      const idx = d * span + hi;
+      if (b[pos + (idx >> 3)] & (1 << (idx & 7))) open.push([d, start + hi]);
+    }
+  }
+  const days = [];
+  for (let i = 0; i < 7; i++) days.push(!!(daysMask & (1 << i)));
+  return { studio: studio, period: period, notice: notice, duration: duration, days: days, start: start, end: end, open: open };
+}
+/* ===================== CODEC END ===================== */
+
+/* ---------- state ---------- */
+const EXAMPLES = [[0, 10], [0, 11], [1, 10], [1, 19], [1, 20], [2, 10], [2, 19], [3, 10], [3, 19], [3, 20], [4, 10], [4, 18], [4, 19], [5, 10]];
+
+function defaultNotice(d) { return CODEC_DEFAULTS.noticeFor(d); }
+
+function newState() {
+  return {
+    v: 1,
+    studio: CODEC_DEFAULTS.studio,
+    period: CODEC_DEFAULTS.period,
+    notice: defaultNotice(50),
+    duration: 50,
+    days: [true, true, true, true, true, true, false],
+    start: 9,
+    end: 21,
+    slots: {},
+    recentNames: [],
+    example: false
+  };
+}
+
+function applyExample(st) {
+  st.days = [true, true, true, true, true, true, false];
+  st.start = 9;
+  st.end = 21;
+  st.slots = {};
+  for (const p of EXAMPLES) st.slots[p[0] + '-' + p[1]] = { state: 'open' };
+  st.example = true;
+  return st;
+}
+
+function clampInt(v, lo, hi, fb) {
+  v = Number(v);
+  if (!isFinite(v)) return fb;
+  v = Math.round(v);
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function sanitizeState(raw) {
+  if (!raw || typeof raw !== 'object' || raw.v !== 1) return null;
+  const st = newState();
+  if (typeof raw.studio === 'string' && raw.studio.trim()) st.studio = raw.studio.slice(0, 24);
+  if (typeof raw.period === 'string') st.period = raw.period.slice(0, 24);
+  st.duration = DURATIONS.indexOf(raw.duration) >= 0 ? raw.duration : 50;
+  st.notice = (typeof raw.notice === 'string') ? raw.notice.slice(0, 70) : defaultNotice(st.duration);
+  if (Array.isArray(raw.days) && raw.days.length === 7) {
+    st.days = raw.days.map(Boolean);
+    if (!st.days.some(Boolean)) st.days = [true, true, true, true, true, true, false];
+  }
+  st.start = clampInt(raw.start, 5, 23, 9);
+  st.end = clampInt(raw.end, 6, 24, 21);
+  if (st.end <= st.start) st.end = Math.min(24, st.start + 1);
+  if (st.end <= st.start) st.start = st.end - 1;
+  if (raw.slots && typeof raw.slots === 'object') {
+    for (const k of Object.keys(raw.slots)) {
+      const m = /^([0-6])-(\d{1,2})$/.exec(k);
+      if (!m) continue;
+      const d = +m[1], h = +m[2];
+      if (h < 0 || h > 23) continue;
+      const sl = raw.slots[k];
+      if (!sl || typeof sl !== 'object') continue;
+      if (sl.state === 'open') st.slots[d + '-' + h] = { state: 'open' };
+      else if (sl.state === 'booked') st.slots[d + '-' + h] = { state: 'booked', name: (typeof sl.name === 'string' ? sl.name.slice(0, 20) : '') };
+    }
+  }
+  if (Array.isArray(raw.recentNames)) {
+    st.recentNames = raw.recentNames.filter(function (x) { return typeof x === 'string' && x.trim(); }).slice(0, 6);
+  }
+  st.example = !!raw.example;
+  return st;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return null;
+    return sanitizeState(JSON.parse(raw));
+  } catch (e) { return null; }
+}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- app runtime ---------- */
+let state = null;
+let ui = null;
+
+const LEAF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c0-5 3-9 8-10-1 5-3.6 8.6-8 10Z"/><path d="M12 20c0-5-3-9-8-10 1 5 3.6 8.6 8 10Z"/><path d="M12 20v-5"/></svg>';
+
+function memberBlank() { return { name: '', memo: '', picks: [], copied: false }; }
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function hhmm(h) { return String(h).padStart(2, '0') + ':00'; }
+
+function visibleDays() { return [0, 1, 2, 3, 4, 5, 6].filter(function (d) { return state.days[d]; }); }
+function visibleHours() {
+  const a = [];
+  for (let h = state.start; h < state.end; h++) a.push(h);
+  return a;
+}
+
+function counts() {
+  let open = 0, booked = 0;
+  const vd = visibleDays();
+  for (const d of vd) {
+    for (let h = state.start; h < state.end; h++) {
+      const s = state.slots[d + '-' + h];
+      if (!s) continue;
+      if (s.state === 'open') open++;
+      else if (s.state === 'booked') booked++;
+    }
+  }
+  const total = vd.length * Math.max(0, state.end - state.start);
+  return { open: open, booked: booked, closed: total - open - booked, total: total };
+}
+
+function dayRangeText() {
+  const vd = visibleDays();
+  if (!vd.length) return '';
+  let contiguous = true;
+  for (let i = 1; i < vd.length; i++) if (vd[i] !== vd[i - 1] + 1) { contiguous = false; break; }
+  if (contiguous && vd.length >= 3) return DAYS[vd[0]] + '~' + DAYS[vd[vd.length - 1]];
+  return vd.map(function (d) { return DAYS[d]; }).join('·');
+}
+
+function heroMetaText() {
+  return state.period + ' · ' + state.duration + '분 · ' + dayRangeText() + ' ' + hhmm(state.start) + '~' + hhmm(state.end);
+}
+
+function hourOptions(from, to, selected) {
+  let s = '';
+  for (let h = from; h <= to; h++) s += '<option value="' + h + '"' + (h === selected ? ' selected' : '') + '>' + hhmm(h) + '</option>';
+  return s;
+}
+
+function buildShareUrl() {
+  return location.origin + location.pathname + '#s=' + encodeShare(state);
+}
+
+function kakaoInviteText() {
+  const lines = ['[' + (state.studio || CODEC_DEFAULTS.studio) + ']'];
+  if (state.period) lines.push(state.period);
+  lines.push('가능한 시간을 1~3순위로 골라 주세요.');
+  lines.push(buildShareUrl());
+  return lines.join('\n');
+}
+
+function memberMessage(vm, m) {
+  const lines = ['[' + (vm.studio || CODEC_DEFAULTS.studio) + ']'];
+  const nm = (m.name || '').trim();
+  lines.push('• 이름: ' + (nm || '(이름)'));
+  if (vm.period) lines.push('• 기간: ' + vm.period);
+  m.picks.forEach(function (key, i) {
+    const p = key.split('-').map(Number);
+    lines.push('• ' + (i + 1) + '순위: ' + DAYS[p[0]] + ' ' + hhmm(p[1]));
+  });
+  const memo = (m.memo || '').trim();
+  if (memo) lines.push('• 메모: ' + memo);
+  return lines.join('\n');
+}
+
+function barSummaryHtml() {
+  if (!ui.member.picks.length) return '가능한 시간을 골라 주세요';
+  return ui.member.picks.map(function (k, i) {
+    const p = k.split('-').map(Number);
+    return '<b>' + (i + 1) + '순위</b> ' + DAYS[p[0]] + ' ' + hhmm(p[1]);
+  }).join(' · ');
+}
+
+/* ---------- clipboard & toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+}
+
+function selectNodeText(node) {
+  if (!node) return;
+  try {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (e) {}
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* fall through to execCommand */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- render ---------- */
+function render() {
+  const app = document.getElementById('app');
+  if (ui.view === 'member' || ui.view === 'preview') {
+    renderMemberInto(app, ui.view === 'preview');
+  } else {
+    renderTeacherInto(app);
+  }
+  renderSheet();
+}
+
+function renderTeacherInto(app) {
+  if (ui.shareOpen) {
+    const fresh = buildShareUrl();
+    if (fresh !== ui.shareLink) { ui.shareLink = fresh; ui.shareCopied = false; }
+  }
+  const c = state;
+  const cnt = counts();
+  const vdays = visibleDays();
+  const hours = visibleHours();
+  const seven = vdays.length === 7;
+
+  let grid = '<div class="gh" aria-hidden="true"></div>' + vdays.map(function (d) { return '<div class="gh" aria-hidden="true">' + DAYS[d] + '</div>'; }).join('');
+  for (const h of hours) {
+    grid += '<div class="tl" aria-hidden="true">' + hhmm(h) + '</div>';
+    for (const d of vdays) {
+      const key = d + '-' + h;
+      const sl = c.slots[key];
+      const st = sl ? sl.state : 'closed';
+      let inner = '';
+      let aria = DAYS_FULL[d] + ' ' + hhmm(h) + ' ';
+      if (st === 'open') { inner = '열림'; aria += '열림'; }
+      else if (st === 'booked') { inner = '<span class="nm">' + esc(sl.name || '확정') + '</span>'; aria += (sl.name || '회원') + ' 확정'; }
+      else { aria += '닫힘'; }
+      grid += '<button type="button" class="cell ' + st + '" data-act="cell" data-key="' + key + '" aria-label="' + esc(aria) + '">' + inner + '</button>';
+    }
+  }
+
+  const bookedRows = [];
+  for (const k of Object.keys(c.slots)) {
+    const sl = c.slots[k];
+    if (sl && sl.state === 'booked') {
+      const p = k.split('-');
+      bookedRows.push({ key: k, d: +p[0], h: +p[1], name: sl.name || '' });
+    }
+  }
+  bookedRows.sort(function (a, b) { return a.d - b.d || a.h - b.h; });
+
+  const bookedHtml = bookedRows.length
+    ? '<ul class="bl">' + bookedRows.map(function (r) {
+        return '<li><button type="button" class="bl-row" data-act="edit-booked" data-key="' + r.key + '">' +
+          '<span class="bdot" aria-hidden="true"></span>' +
+          '<span class="bl-name">' + esc(r.name || '이름 없음') + '</span>' +
+          '<span class="bl-when">' + DAYS_FULL[r.d] + ' ' + hhmm(r.h) + '</span>' +
+          '<span class="bl-edit" aria-hidden="true">✎</span></button></li>';
+      }).join('') + '</ul>'
+    : '<p class="emptyline">아직 확정된 회원이 없어요. 「확정 회원」 모드에서 시간 칸을 탭하면 이름을 적어 확정할 수 있어요.</p>';
+
+  const exampleHtml = c.example
+    ? '<section class="callout">' +
+        '<div class="callout-t"><span aria-hidden="true">🌿</span><b>예시 시간표로 시작했어요</b></div>' +
+        '<p>실제 운영할 빈 시간에 맞게 칸을 탭해서 고치면 돼요. 확정 회원은 「확정 회원」 모드에서 이름으로 표시해요.</p>' +
+        '<p class="steps">① 칸을 탭해 빈 시간 열기 → ② 확정 회원 이름 적기 → ③ 공유 링크 복사</p>' +
+        '<button type="button" class="btn soft block" data-act="clear-example">예시 지우고 빈 시간표로 시작하기</button>' +
+      '</section>'
+    : '';
+
+  const hint = ui.mode === 'book'
+    ? '칸을 탭해 <b>확정 회원 이름</b>을 적어요. 확정한 칸은 회원 화면에서 자동으로 빠져요.'
+    : '칸을 탭하면 <b>열림 ↔ 닫힘</b>이 바뀌어요. 회원 화면에는 <b>열림</b> 칸만 보여요.';
+
+  const settingsHtml =
+    '<section class="card">' +
+      '<details class="set" id="setDetails"' + (ui.settingsOpen ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span class="sum-ico" aria-hidden="true">⚙️</span>' +
+          '<span class="sum-title">수업 설정</span>' +
+          '<span class="sum-val" id="setSummary">' + esc(dayRangeText() + ' · ' + hhmm(c.start) + '~' + hhmm(c.end) + ' · ' + c.duration + '분') + '</span>' +
+          '<span class="chev" aria-hidden="true">▾</span>' +
+        '</summary>' +
+        '<div class="set-body">' +
+          '<label class="field"><span>스튜디오 이름</span>' +
+            '<input type="text" data-bind="studio" value="' + esc(c.studio) + '" maxlength="24" placeholder="필라테스 시간 조율" autocomplete="off"></label>' +
+          '<div class="two">' +
+            '<label class="field"><span>기간 · 주차 라벨</span>' +
+              '<input type="text" data-bind="period" value="' + esc(c.period) + '" maxlength="24" placeholder="매주 고정 시간표" autocomplete="off"></label>' +
+            '<div class="field"><span>수업 길이</span>' +
+              '<div class="seg mini" role="group" aria-label="수업 길이">' +
+                DURATIONS.map(function (d) {
+                  return '<button type="button" class="' + (c.duration === d ? 'on' : '') + '" data-act="set-duration" data-v="' + d + '" aria-pressed="' + (c.duration === d) + '">' + d + '분</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<label class="field"><span>안내 문구</span>' +
+            '<input type="text" data-bind="notice" value="' + esc(c.notice) + '" maxlength="70" placeholder="수업 안내 문구" autocomplete="off"></label>' +
+          '<div class="field"><span>표시 요일</span>' +
+            '<div class="daypick">' +
+              DAYS.map(function (n, i) {
+                return '<button type="button" class="' + (c.days[i] ? 'on' : '') + '" data-act="toggle-day" data-d="' + i + '" aria-pressed="' + (!!c.days[i]) + '" aria-label="' + DAYS_FULL[i] + '">' + n + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="two">' +
+            '<label class="field"><span>시작 시각</span><select data-set="start">' + hourOptions(5, 23, c.start) + '</select></label>' +
+            '<label class="field"><span>끝 시각</span><select data-set="end">' + hourOptions(6, 24, c.end) + '</select></label>' +
+          '</div>' +
+        '</div>' +
+      '</details>' +
+    '</section>';
+
+  const shareHtml = ui.shareOpen ? sharePanelHtml() : '';
+
+  app.innerHTML =
+    '<div class="page">' +
+      '<header class="hero">' +
+        '<div class="hero-mark" aria-hidden="true">' + LEAF_SVG + '</div>' +
+        '<div class="hero-txt">' +
+          '<p class="kicker">선생님 화면</p>' +
+          '<h1 id="hStudio">' + esc(c.studio || CODEC_DEFAULTS.studio) + '</h1>' +
+          '<p class="meta" id="hMeta">' + esc(heroMetaText()) + '</p>' +
+        '</div>' +
+      '</header>' +
+      exampleHtml +
+      settingsHtml +
+      '<section class="card schedule">' +
+        '<div class="sec-head">' +
+          '<h2>시간표</h2>' +
+          '<p class="sec-stat" id="statLine"><b>열림 ' + cnt.open + '</b> · 확정 ' + cnt.booked + ' · 닫힘 ' + cnt.closed + '</p>' +
+        '</div>' +
+        '<div class="modebar">' +
+          '<div class="seg" role="group" aria-label="편집 모드">' +
+            '<button type="button" class="' + (ui.mode === 'toggle' ? 'on' : '') + '" data-act="mode" data-mode="toggle" aria-pressed="' + (ui.mode === 'toggle') + '">열림 · 닫힘</button>' +
+            '<button type="button" class="' + (ui.mode === 'book' ? 'on' : '') + '" data-act="mode" data-mode="book" aria-pressed="' + (ui.mode === 'book') + '">확정 회원</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="hint" id="modeHint">' + hint + '</p>' +
+        '<div class="grid-wrap' + (seven ? ' seven' : '') + (ui.mode === 'book' ? ' mode-book' : '') + '">' +
+          '<div class="grid" style="--n:' + (vdays.length || 1) + '">' + grid + '</div>' +
+        '</div>' +
+        '<div class="legend" aria-hidden="true">' +
+          '<span><i class="sw open"></i>열림 (회원에게 보임)</span>' +
+          '<span><i class="sw booked"></i>확정</span>' +
+          '<span><i class="sw closed"></i>닫힘</span>' +
+        '</div>' +
+        '<div class="tools">' +
+          '<button type="button" class="tool" data-act="quick" data-q="am"><b>평일 오전 열기</b><small>월~금 09:00~12:00</small></button>' +
+          '<button type="button" class="tool" data-act="quick" data-q="pm"><b>평일 저녁 열기</b><small>월~금 18:00~21:00</small></button>' +
+          '<button type="button" class="tool warn" data-act="quick" data-q="clear"><b>전체 닫기</b><small>열림·확정 모두 비움</small></button>' +
+          '<button type="button" class="tool" data-act="quick" data-q="example"><b>예시로 채우기</b><small>샘플 시간표 14칸</small></button>' +
+        '</div>' +
+      '</section>' +
+      '<section class="card">' +
+        '<div class="sec-head">' +
+          '<h2>확정 현황</h2>' +
+          '<p class="sec-stat">' + (bookedRows.length ? bookedRows.length + '명' : '없음') + '</p>' +
+        '</div>' +
+        bookedHtml +
+      '</section>' +
+      '<section class="card" id="actionsCard">' +
+        '<div class="sec-head"><h2>공유 · 백업</h2></div>' +
+        '<div class="stack">' +
+          '<button type="button" class="btn soft block" data-act="preview">👀 회원 화면 미리보기</button>' +
+          '<button type="button" class="btn ghost block" data-act="backup">💾 백업 / 복원 (JSON)</button>' +
+        '</div>' +
+        shareHtml +
+      '</section>' +
+    '</div>' +
+    '<div class="bottombar">' +
+      '<div class="bb-inner">' +
+        '<button type="button" class="btn ghost bb-prev" data-act="preview" aria-label="회원 화면 미리보기">👀 미리보기</button>' +
+        '<button type="button" class="btn primary bb-share" data-act="share">🔗 회원 공유 링크 복사</button>' +
+      '</div>' +
+    '</div>';
+
+  document.title = (c.studio || CODEC_DEFAULTS.studio) + ' · 선생님';
+}
+
+function sharePanelHtml() {
+  const cnt = counts();
+  return '<div class="sharepanel" id="shareBox">' +
+    '<div class="sp-head"><span>🔗 회원 공유 링크</span><span class="ok">' + (ui.shareCopied ? '복사됨 ✓' : '아래 링크를 복사해 주세요') + '</span></div>' +
+    '<div class="linkbox" id="linkBox">' + esc(ui.shareLink) + '</div>' +
+    '<p class="sp-note">열린 시간 ' + cnt.open + '칸 담김 · 링크 ' + ui.shareLink.length + '자 · 확정 회원 이름은 링크에 담기지 않아요.</p>' +
+    '<p class="sp-sub">카톡에 붙여넣을 안내 문구</p>' +
+    '<div class="invitebox" id="inviteBox">' + esc(kakaoInviteText()) + '</div>' +
+    '<div class="sp-btns">' +
+      '<button type="button" class="btn soft" data-act="copy-link">🔗 링크만 복사</button>' +
+      '<button type="button" class="btn primary" data-act="copy-kakao">💬 안내 문구 + 링크 복사</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderMemberInto(app, isPreview) {
+  const vm = ui.vm;
+  if (!vm) {
+    document.title = '링크를 확인해 주세요';
+    app.innerHTML = '<div class="page"><div class="invalid">' +
+      '<div class="ico" aria-hidden="true">🔗</div>' +
+      '<h1>링크를 확인해 주세요</h1>' +
+      '<p>링크가 일부 잘렸거나 오래된 형식이에요.<br>선생님께 받은 링크를 다시 열어 주세요.</p>' +
+    '</div></div>';
+    return;
+  }
+  const openSet = new Set(vm.open.map(function (p) { return p[0] + '-' + p[1]; }));
+  ui.member.picks = ui.member.picks.filter(function (k) { return openSet.has(k); });
+
+  const days = [];
+  for (let d = 0; d < 7; d++) if (vm.open.some(function (p) { return p[0] === d; })) days.push(d);
+
+  const dayHtml = days.map(function (d) {
+    const slots = vm.open.filter(function (p) { return p[0] === d; }).sort(function (a, b) { return a[1] - b[1]; });
+    return '<div class="dayblock">' +
+      '<div class="dayhead"><h3>' + DAYS_FULL[d] + '</h3><span>' + slots.length + '개 시간</span></div>' +
+      '<div class="slots">' + slots.map(function (p) {
+        const key = p[0] + '-' + p[1];
+        const idx = ui.member.picks.indexOf(key);
+        const on = idx >= 0;
+        return '<button type="button" class="slot' + (on ? ' on' : '') + '" data-act="pick" data-key="' + key + '" aria-pressed="' + on + '" aria-label="' + DAYS_FULL[d] + ' ' + hhmm(p[1]) + (on ? ' ' + (idx + 1) + '순위 선택됨' : '') + '">' +
+          '<span class="t">' + hhmm(p[1]) + '</span>' +
+          '<span class="rk" aria-hidden="true">' + (on ? (idx + 1) + '순위' : '1순위') + '</span>' +
+        '</button>';
+      }).join('') + '</div>' +
+    '</div>';
+  }).join('');
+
+  const hasPicks = ui.member.picks.length > 0;
+  const msgText = hasPicks ? memberMessage(vm, ui.member) : '시간을 고르면 여기에 신청 문구가 만들어져요.';
+
+  app.innerHTML =
+    '<div class="page member">' +
+      (isPreview ? '<div class="previewbar"><span>👀 회원 화면 미리보기</span><button type="button" class="pbtn" data-act="exit-preview">선생님 화면으로</button></div>' : '') +
+      '<header class="hero">' +
+        '<div class="hero-mark" aria-hidden="true">' + LEAF_SVG + '</div>' +
+        '<div class="hero-txt">' +
+          '<p class="kicker">' + esc(vm.period || '수업 시간 조율') + '</p>' +
+          '<h1>' + esc(vm.studio || CODEC_DEFAULTS.studio) + '</h1>' +
+          '<p class="meta">' + vm.duration + '분 수업 · 열린 시간 ' + vm.open.length + '개</p>' +
+        '</div>' +
+      '</header>' +
+      (vm.notice ? '<div class="notice">' + esc(vm.notice) + '</div>' : '') +
+      '<section class="card">' +
+        '<div class="step-head"><span class="step-num">1</span><h2>가능한 시간을 골라 주세요</h2></div>' +
+        '<p class="step-sub">최대 3개까지 고를 수 있어요. 누른 순서대로 1·2·3순위가 되고, 다시 누르면 풀려요.</p>' +
+        (days.length ? dayHtml : '<p class="emptyline">지금 열려 있는 시간이 없어요. 선생님께 새 링크를 요청해 주세요.</p>') +
+      '</section>' +
+      '<section class="card">' +
+        '<div class="step-head"><span class="step-num">2</span><h2>이름을 알려 주세요</h2></div>' +
+        '<label class="field"><span>이름 <em>*</em></span>' +
+          '<input id="mName" type="text" value="' + esc(ui.member.name) + '" placeholder="예: 홍길동" maxlength="20" autocomplete="name" enterkeyhint="next"></label>' +
+        '<label class="field"><span>메모 (선택)</span>' +
+          '<input id="mMemo" type="text" value="' + esc(ui.member.memo) + '" placeholder="예: 주 2회 희망" maxlength="60" enterkeyhint="done"></label>' +
+      '</section>' +
+      '<section class="card">' +
+        '<div class="step-head"><span class="step-num">3</span><h2>신청 메시지 확인</h2></div>' +
+        '<p class="step-sub">아래 <b>신청 메시지 복사</b> 버튼을 누른 뒤, 선생님 카톡방에 붙여넣어 주세요.</p>' +
+        '<div class="msgbox' + (ui.member.copied ? ' copied' : '') + '" id="msgBox"><pre id="msgPreview"' + (hasPicks ? '' : ' class="ph"') + '>' + esc(msgText) + '</pre></div>' +
+        '<p class="copiedline" id="copiedLine"' + (ui.member.copied ? '' : ' hidden') + '>✓ 복사 완료 — 선생님 카톡방에 붙여넣어 주세요.</p>' +
+      '</section>' +
+    '</div>' +
+    '<div class="bottombar">' +
+      '<div class="bb-inner member">' +
+        '<div class="bb-sum" id="barSummary">' + barSummaryHtml() + '</div>' +
+        '<button type="button" class="btn primary" data-act="member-copy">📋 카톡 신청 메시지 복사</button>' +
+      '</div>' +
+    '</div>';
+
+  document.title = (isPreview ? '미리보기 · ' : '') + (vm.studio || CODEC_DEFAULTS.studio) + ' · 시간 조율';
+}
+
+function renderSheet() {
+  const root = document.getElementById('sheetRoot');
+  if (!ui.sheet) { root.innerHTML = ''; return; }
+  let html = '';
+  if (ui.sheet.type === 'slot') {
+    const p = ui.sheet.key.split('-').map(Number);
+    const cur = state.slots[ui.sheet.key];
+    const curTxt = cur && cur.state === 'open' ? '지금 열림' : cur && cur.state === 'booked' ? '지금 확정됨' : '지금 닫힘';
+    const chips = state.recentNames.length
+      ? '<div class="namechips">' + state.recentNames.map(function (n) {
+          return '<button type="button" class="namechip" data-act="pickname" data-name="' + esc(n) + '">' + esc(n) + '</button>';
+        }).join('') + '</div>'
+      : '';
+    html =
+      '<h3>확정 회원 입력</h3>' +
+      '<p class="sheet-sub">' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]) + ' · ' + state.duration + '분 수업 · ' + curTxt + '</p>' +
+      '<label class="field"><span>회원 이름</span>' +
+        '<input id="slotName" type="text" value="' + esc(ui.sheet.name || '') + '" placeholder="예: 김서연" maxlength="20" autocomplete="off" enterkeyhint="done"></label>' +
+      chips +
+      '<div class="stack">' +
+        '<button type="button" class="btn primary block" data-act="slot-save">✓ 확정 저장</button>' +
+        '<div class="row2">' +
+          '<button type="button" class="btn ghost" data-act="slot-open">열림으로 바꾸기</button>' +
+          '<button type="button" class="btn ghost" data-act="slot-close">닫힘으로 바꾸기</button>' +
+        '</div>' +
+        '<button type="button" class="btn text" data-act="close-sheet">취소</button>' +
+      '</div>';
+  } else if (ui.sheet.type === 'backup') {
+    const cnt = counts();
+    html =
+      '<h3>백업 / 복원</h3>' +
+      '<p class="sheet-sub">설정과 확정 회원 이름을 JSON 파일로 저장하거나 되돌릴 수 있어요. 이 기기(브라우저)에만 보관돼요.</p>' +
+      '<p class="sp-note">지금: 열림 ' + cnt.open + '칸 · 확정 ' + cnt.booked + '칸 · ' + esc(dayRangeText() + ' ' + hhmm(state.start) + '~' + hhmm(state.end)) + '</p>' +
+      '<div class="stack">' +
+        '<button type="button" class="btn primary block" data-act="backup-download">⬇️ 백업 파일 내려받기 (.json)</button>' +
+        '<label class="btn ghost block" for="restoreFile">📤 백업 파일 불러오기</label>' +
+        '<input id="restoreFile" type="file" accept="application/json,.json" data-set="restore" hidden>' +
+        '<button type="button" class="btn ghost block" data-act="backup-copy">📋 백업 JSON 복사</button>' +
+      '</div>' +
+      '<div class="sheet-foot">' +
+        '<button type="button" class="btn text danger" data-act="wipe-ask">저장된 내용 모두 지우기</button>' +
+        '<button type="button" class="btn text" data-act="close-sheet">닫기</button>' +
+      '</div>';
+  } else if (ui.sheet.type === 'confirm') {
+    html =
+      '<h3>' + esc(ui.sheet.title || '확인') + '</h3>' +
+      '<p class="sheet-sub">' + esc(ui.sheet.body || '') + '</p>' +
+      '<div class="stack">' +
+        '<button type="button" class="btn ' + (ui.sheet.tone === 'danger' ? 'danger' : 'primary') + ' block" data-act="confirm-yes">' + esc(ui.sheet.yesLabel || '확인') + '</button>' +
+        '<button type="button" class="btn text" data-act="close-sheet">취소</button>' +
+      '</div>';
+  }
+  root.innerHTML = '<div class="sheet-back" data-act="backdrop"><div class="sheet" role="dialog" aria-modal="true">' + html + '</div></div>';
+  if (ui.sheet.type === 'slot') {
+    const el = document.getElementById('slotName');
+    if (el) setTimeout(function () { try { el.focus({ preventScroll: true }); el.select(); } catch (e) {} }, 60);
+  }
+}
+
+function patchTeacherHeader() {
+  const hs = document.getElementById('hStudio');
+  if (hs) hs.textContent = state.studio || CODEC_DEFAULTS.studio;
+  const hm = document.getElementById('hMeta');
+  if (hm) hm.textContent = heroMetaText();
+  if (ui.shareOpen) {
+    const fresh = buildShareUrl();
+    if (fresh !== ui.shareLink) {
+      ui.shareLink = fresh;
+      ui.shareCopied = false;
+      const lb = document.getElementById('linkBox'); if (lb) lb.textContent = fresh;
+      const inv = document.getElementById('inviteBox'); if (inv) inv.textContent = kakaoInviteText();
+    }
+  }
+}
+
+function patchMember() {
+  const vm = ui.vm;
+  if (!vm) return;
+  const box = document.getElementById('msgBox');
+  const pre = document.getElementById('msgPreview');
+  if (box && pre) {
+    if (ui.member.picks.length) {
+      pre.textContent = memberMessage(vm, ui.member);
+      pre.classList.remove('ph');
+      box.classList.toggle('copied', !!ui.member.copied);
+    } else {
+      pre.textContent = '시간을 고르면 여기에 신청 문구가 만들어져요.';
+      pre.classList.add('ph');
+      box.classList.remove('copied');
+    }
+  }
+  const line = document.getElementById('copiedLine');
+  if (line) line.hidden = !(ui.member.copied && ui.member.picks.length);
+  const sum = document.getElementById('barSummary');
+  if (sum) sum.innerHTML = barSummaryHtml();
+}
+
+/* ---------- actions ---------- */
+function closeSheet() { ui.sheet = null; renderSheet(); }
+
+function onCellTap(key) {
+  const s = state.slots[key];
+  if (ui.mode === 'book') { openSlotSheet(key); return; }
+  if (s && s.state === 'booked') { toast('확정된 시간이에요. 「확정 회원」 모드에서 이름을 바꿀 수 있어요.'); return; }
+  if (s && s.state === 'open') delete state.slots[key];
+  else state.slots[key] = { state: 'open' };
+  state.example = false;
+  saveState();
+  render();
+}
+
+function openSlotSheet(key) {
+  const cur = state.slots[key];
+  ui.sheet = { type: 'slot', key: key, name: cur && cur.state === 'booked' ? (cur.name || '') : '' };
+  renderSheet();
+}
+
+function slotSave() {
+  if (!ui.sheet || ui.sheet.type !== 'slot') return;
+  const key = ui.sheet.key;
+  const name = String(ui.sheet.name || '').trim();
+  if (!name) {
+    toast('회원 이름을 입력해 주세요.');
+    const el = document.getElementById('slotName');
+    if (el) el.focus();
+    return;
+  }
+  state.slots[key] = { state: 'booked', name: name.slice(0, 20) };
+  state.recentNames = [name].concat(state.recentNames.filter(function (n) { return n !== name; })).slice(0, 6);
+  ui.sheet = null;
+  saveState();
+  render();
+  const p = key.split('-').map(Number);
+  toast('확정: ' + name + ' · ' + DAYS_FULL[p[0]] + ' ' + hhmm(p[1]));
+}
+
+function slotSetOpen() {
+  if (!ui.sheet || ui.sheet.type !== 'slot') return;
+  state.slots[ui.sheet.key] = { state: 'open' };
+  state.example = false;
+  ui.sheet = null;
+  saveState();
+  render();
+  toast('열림으로 바꿨어요.');
+}
+
+function slotSetClose() {
+  if (!ui.sheet || ui.sheet.type !== 'slot') return;
+  delete state.slots[ui.sheet.key];
+  state.example = false;
+  ui.sheet = null;
+  saveState();
+  render();
+  toast('닫힘으로 바꿨어요.');
+}
+
+function applyClearAll() {
+  state.slots = {};
+  state.example = false;
+  ui.sheet = null;
+  ui.shareCopied = false;
+  saveState();
+  render();
+  toast('모든 칸을 닫았어요.');
+}
+
+function applyExampleNow() {
+  applyExample(state);
+  ui.mode = 'toggle';
+  ui.sheet = null;
+  ui.shareCopied = false;
+  saveState();
+  render();
+  toast('예시 시간표를 채웠어요.');
+}
+
+function onQuick(q) {
+  if (q === 'am' || q === 'pm') {
+    const hoursSet = q === 'am' ? [9, 10, 11] : [18, 19, 20];
+    let n = 0;
+    for (let d = 0; d < 5; d++) {
+      if (!state.days[d]) continue;
+      for (const h of hoursSet) {
+        if (h < state.start || h >= state.end) continue;
+        const key = d + '-' + h;
+        if (!state.slots[key]) { state.slots[key] = { state: 'open' }; n++; }
+      }
+    }
+    if (!n) { toast('새로 열 시간이 없어요. 표시 요일과 운영 시간을 확인해 주세요.'); return; }
+    state.example = false;
+    saveState();
+    render();
+    toast(q === 'am' ? '평일 오전 9~12시를 열었어요.' : '평일 저녁 18~21시를 열었어요.');
+    return;
+  }
+  if (q === 'clear') {
+    const cnt = counts();
+    if (cnt.booked > 0) {
+      ui.sheet = { type: 'confirm', title: '모든 칸을 닫을까요?', body: '열림 ' + cnt.open + '칸과 확정 ' + cnt.booked + '칸(회원 이름 포함)이 모두 지워져요.', yesLabel: '전체 닫기', tone: 'danger', onYes: 'clear-all' };
+      renderSheet();
+    } else {
+      applyClearAll();
+    }
+    return;
+  }
+  if (q === 'example') {
+    if (Object.keys(state.slots).length > 0) {
+      ui.sheet = { type: 'confirm', title: '예시 시간표로 바꿀까요?', body: '지금 편집한 시간표가 예시(월~토 09:00~21:00 · 열린 시간 14칸)로 바뀌어요.', yesLabel: '예시로 채우기', onYes: 'apply-example' };
+      renderSheet();
+    } else {
+      applyExampleNow();
+    }
+    return;
+  }
+}
+
+function onDuration(v) {
+  if (DURATIONS.indexOf(v) < 0 || v === state.duration) return;
+  if (state.notice === defaultNotice(state.duration)) state.notice = defaultNotice(v);
+  state.duration = v;
+  saveState();
+  render();
+}
+
+function onToggleDay(i) {
+  if (!(i >= 0 && i < 7)) return;
+  const next = state.days.slice();
+  next[i] = !next[i];
+  if (!next.some(Boolean)) { toast('요일은 하나 이상 표시해야 해요.'); return; }
+  state.days = next;
+  saveState();
+  render();
+}
+
+function onClearExample() {
+  state.slots = {};
+  state.example = false;
+  ui.shareCopied = false;
+  saveState();
+  render();
+  toast('빈 시간표로 시작해요. 칸을 탭해서 빈 시간을 열어 보세요.');
+}
+
+function onConfirmYes() {
+  if (!ui.sheet || ui.sheet.type !== 'confirm') return;
+  const y = ui.sheet.onYes;
+  if (y === 'clear-all') applyClearAll();
+  else if (y === 'apply-example') applyExampleNow();
+  else if (y === 'wipe') {
+    state = applyExample(newState());
+    saveState();
+    ui.shareOpen = false;
+    ui.shareCopied = false;
+    ui.sheet = null;
+    ui.mode = 'toggle';
+    render();
+    toast('처음 상태로 되돌렸어요.');
+  }
+}
+
+function doShare() {
+  const cnt = counts();
+  if (!cnt.open) {
+    toast('먼저 시간표에서 빈 시간을 열어 주세요. 열린 시간이 없으면 회원 화면이 비어 보여요.');
+    return;
+  }
+  ui.shareLink = buildShareUrl();
+  ui.shareOpen = true;
+  ui.shareCopied = false;
+  render();
+  copyText(ui.shareLink).then(function (ok) {
+    ui.shareCopied = ok;
+    render();
+    if (ok) toast('회원 공유 링크를 복사했어요. 카톡방에 붙여넣어 주세요 ✓');
+    else toast('복사가 막혀 있어요. 링크를 길게 눌러 직접 복사해 주세요.');
+    const box = document.getElementById('shareBox');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+function copyLinkAgain() {
+  ui.shareLink = buildShareUrl();
+  copyText(ui.shareLink).then(function (ok) {
+    ui.shareCopied = ok;
+    render();
+    toast(ok ? '링크를 복사했어요 ✓' : '복사가 막혀 있어요. 링크를 길게 눌러 직접 복사해 주세요.');
+  });
+}
+
+function copyKakaoInvite() {
+  copyText(kakaoInviteText()).then(function (ok) {
+    toast(ok ? '카톡에 붙여넣을 안내 문구와 링크를 복사했어요 ✓' : '복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요.');
+  });
+}
+
+function enterPreview() {
+  try {
+    ui.vm = decodeShare(encodeShare(state));
+  } catch (e) { toast('미리보기를 만들 수 없어요.'); return; }
+  ui.member = memberBlank();
+  ui.view = 'preview';
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- backup ---------- */
+function backupPayload() {
+  return JSON.stringify({
+    app: 'pilates-scheduler',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    state: state
+  }, null, 2);
+}
+
+function downloadBackup() {
+  try {
+    const blob = new Blob([backupPayload()], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date();
+    const p = function (n) { return String(n).padStart(2, '0'); };
+    a.href = url;
+    a.download = 'pilates-scheduler-backup-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('백업 파일을 내려받았어요 ✓');
+  } catch (e) {
+    toast('내려받기가 막혀 있어요. 「백업 JSON 복사」를 이용해 주세요.');
+  }
+}
+
+function copyBackupJson() {
+  copyText(backupPayload()).then(function (ok) {
+    toast(ok ? '백업 JSON을 복사했어요 ✓' : '복사가 막혀 있어요.');
+  });
+}
+
+function handleRestoreFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function () {
+    try {
+      const data = JSON.parse(String(reader.result));
+      const raw = (data && data.app === 'pilates-scheduler' && data.state) ? data.state : data;
+      const st = sanitizeState(raw);
+      if (!st) throw new Error('bad');
+      state = st;
+      ui.sheet = null;
+      ui.shareOpen = false;
+      ui.shareCopied = false;
+      saveState();
+      render();
+      toast('백업을 불러왔어요 ✓ 열림 ' + counts().open + '칸');
+    } catch (e) {
+      toast('백업 파일을 읽을 수 없어요. 이 앱에서 내려받은 JSON인지 확인해 주세요.');
+    }
+  };
+  reader.onerror = function () { toast('파일을 읽지 못했어요.'); };
+  reader.readAsText(file);
+}
+
+/* ---------- member actions ---------- */
+function onPick(key) {
+  if (!ui.vm) return;
+  const i = ui.member.picks.indexOf(key);
+  if (i >= 0) ui.member.picks.splice(i, 1);
+  else if (ui.member.picks.length >= 3) { toast('1순위부터 3순위까지, 세 개까지만 고를 수 있어요.'); return; }
+  else ui.member.picks.push(key);
+  ui.member.copied = false;
+  render();
+}
+
+function memberCopy() {
+  const vm = ui.vm;
+  if (!vm) return;
+  if (!ui.member.picks.length) {
+    toast('가능한 시간을 하나 이상 골라 주세요.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (!ui.member.name.trim()) {
+    toast('이름을 입력해 주세요.');
+    const el = document.getElementById('mName');
+    if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    return;
+  }
+  const msg = memberMessage(vm, ui.member);
+  copyText(msg).then(function (ok) {
+    ui.member.copied = ok;
+    patchMember();
+    if (ok) toast('신청 메시지를 복사했어요. 카톡방에 붙여넣어 주세요 ✓');
+    else { selectNodeText(document.getElementById('msgPreview')); toast('복사가 막혀 있어요. 문구를 길게 눌러 직접 복사해 주세요.'); }
+  });
+}
+
+/* ---------- routing & events ---------- */
+function route() {
+  const tEl = document.getElementById('toast');
+  if (tEl) { tEl.classList.remove('show'); tEl.textContent = ''; }
+  const h = location.hash || '';
+  if (h === '#s' || h.slice(0, 3) === '#s=') {
+    ui.view = 'member';
+    ui.member = memberBlank();
+    let code = h.slice(3);
+    try { code = decodeURIComponent(code); } catch (e) {}
+    try {
+      ui.vm = decodeShare(code);
+      ui.invalid = false;
+    } catch (e) {
+      ui.vm = null;
+      ui.invalid = true;
+    }
+  } else {
+    ui.view = 'teacher';
+    ui.vm = null;
+    ui.invalid = false;
+  }
+  render();
+}
+
+document.addEventListener('click', function (e) {
+  const target = e.target instanceof Element ? e.target : null;
+  if (!target) return;
+  const el = target.closest('[data-act]');
+  if (!el) return;
+  if (el.tagName === 'INPUT') return;
+  const act = el.dataset.act;
+  if (act === 'backdrop') { if (e.target === el) closeSheet(); return; }
+  switch (act) {
+    case 'mode': ui.mode = el.dataset.mode === 'book' ? 'book' : 'toggle'; render(); break;
+    case 'cell': onCellTap(el.dataset.key); break;
+    case 'quick': onQuick(el.dataset.q); break;
+    case 'edit-booked': openSlotSheet(el.dataset.key); break;
+    case 'set-duration': onDuration(+el.dataset.v); break;
+    case 'toggle-day': onToggleDay(+el.dataset.d); break;
+    case 'clear-example': onClearExample(); break;
+    case 'share': doShare(); break;
+    case 'preview': enterPreview(); break;
+    case 'exit-preview': ui.view = 'teacher'; render(); window.scrollTo(0, 0); break;
+    case 'backup': ui.sheet = { type: 'backup' }; renderSheet(); break;
+    case 'close-sheet': closeSheet(); break;
+    case 'slot-save': slotSave(); break;
+    case 'slot-open': slotSetOpen(); break;
+    case 'slot-close': slotSetClose(); break;
+    case 'pickname': {
+      if (ui.sheet && ui.sheet.type === 'slot') {
+        ui.sheet.name = el.dataset.name || '';
+        const inp = document.getElementById('slotName');
+        if (inp) inp.value = ui.sheet.name;
+      }
+      break;
+    }
+    case 'backup-download': downloadBackup(); break;
+    case 'backup-copy': copyBackupJson(); break;
+    case 'wipe-ask':
+      ui.sheet = { type: 'confirm', title: '저장된 내용을 모두 지울까요?', body: '이 기기에 저장된 설정과 확정 회원 이름이 모두 사라지고, 처음 상태(예시 시간표)로 돌아가요.', yesLabel: '모두 지우기', tone: 'danger', onYes: 'wipe' };
+      renderSheet();
+      break;
+    case 'confirm-yes': onConfirmYes(); break;
+    case 'copy-link': copyLinkAgain(); break;
+    case 'copy-kakao': copyKakaoInvite(); break;
+    case 'pick': onPick(el.dataset.key); break;
+    case 'member-copy': memberCopy(); break;
+  }
+});
+
+document.addEventListener('input', function (e) {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === 'mName') { ui.member.name = t.value; ui.member.copied = false; patchMember(); return; }
+  if (t.id === 'mMemo') { ui.member.memo = t.value; ui.member.copied = false; patchMember(); return; }
+  if (t.id === 'slotName') { if (ui.sheet && ui.sheet.type === 'slot') ui.sheet.name = t.value; return; }
+  if (ui.view === 'teacher' && t.dataset && t.dataset.bind) {
+    const k = t.dataset.bind;
+    if (k === 'studio' || k === 'period' || k === 'notice') {
+      state[k] = t.value.slice(0, 80);
+      patchTeacherHeader();
+      saveState();
+    }
+  }
+});
+
+document.addEventListener('change', function (e) {
+  const t = e.target;
+  if (!t || !t.dataset) return;
+  if (t.dataset.set === 'start') {
+    let v = Number(t.value);
+    if (!isFinite(v)) return;
+    state.start = Math.max(0, Math.min(23, Math.round(v)));
+    if (state.end <= state.start) state.end = Math.min(24, state.start + 1);
+    if (state.end <= state.start) state.start = state.end - 1;
+    saveState(); render();
+    return;
+  }
+  if (t.dataset.set === 'end') {
+    let v = Number(t.value);
+    if (!isFinite(v)) return;
+    state.end = Math.max(1, Math.min(24, Math.round(v)));
+    if (state.end <= state.start) state.start = Math.max(0, state.end - 1);
+    saveState(); render();
+    return;
+  }
+  if (t.dataset.set === 'restore') { handleRestoreFile(t.files && t.files[0]); return; }
+  if (t.dataset.bind && ui.view === 'teacher') { render(); return; }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && ui.sheet) { closeSheet(); return; }
+  if (e.key === 'Enter' && e.target && e.target.id === 'slotName') { e.preventDefault(); slotSave(); }
+});
+
+document.addEventListener('toggle', function (e) {
+  const t = e.target;
+  if (t && t.id === 'setDetails') ui.settingsOpen = t.open;
+}, true);
+
+window.addEventListener('hashchange', route);
+
+/* ---------- init ---------- */
+(function init() {
+  ui = {
+    view: 'teacher',
+    mode: 'toggle',
+    sheet: null,
+    shareOpen: false,
+    shareCopied: false,
+    shareLink: '',
+    member: memberBlank(),
+    vm: null,
+    invalid: false,
+    settingsOpen: false
+  };
+  const stored = loadState();
+  if (stored) state = stored;
+  else { state = applyExample(newState()); saveState(); }
+  route();
+})();
+</script>
+</body>
+</html>
