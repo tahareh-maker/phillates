@@ -181,13 +181,25 @@ details[open] .chev{transform:rotate(180deg)}
 .dayhead span{font-size:11.5px;color:var(--muted);font-weight:600}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media (min-width:480px){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.slot{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--ink);touch-action:manipulation;transition:border-color .12s,background .12s,transform .06s}
+.slot{appearance:none;-webkit-appearance:none;border:1.5px solid var(--sage-line);background:var(--sage-soft);border-radius:14px;min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:var(--sage-deep);touch-action:manipulation;transition:border-color .12s,background .12s,transform .06s}
 .slot:active{transform:scale(.97)}
 .slot .t{font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;line-height:1.2}
 .slot .rk{visibility:hidden;font-size:10.5px;font-weight:800;color:#fff;background:var(--terra);border-radius:99px;padding:1px 7px;line-height:1.5;letter-spacing:0;white-space:nowrap}
 .slot.on{border-color:var(--terra);background:var(--terra-soft)}
 .slot.on .rk{visibility:visible}
 .slot.on .t{color:#7E3E1C}
+.slot.closed{border-color:#ECE9E1;background:#F4F2EC;color:#B3AFA3;cursor:default;min-height:48px}
+.slot.closed:disabled{opacity:1}
+.slot.closed:active{transform:none}
+.slot.closed .t{font-size:12.5px;font-weight:700;color:#B0ACA0}
+.slot.closed .mk{font-size:10px;font-weight:800;color:#9D998D;letter-spacing:.04em;line-height:1.4;white-space:nowrap}
+.msum{display:block;width:fit-content;max-width:100%;margin-top:9px;padding:5px 12px;border-radius:99px;background:var(--sage-mist);border:1px solid var(--sage-line);font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;line-height:1.5}
+.msum b{color:var(--sage-dark);font-weight:800;font-variant-numeric:tabular-nums}
+.msum .sep{color:#A9BDB7;margin:0 5px}
+.msum .moff-c{color:var(--muted)}
+.msum .moff-c b{color:#7C786E}
+.mlegend{margin-top:7px}
+.sw.moff{background:#F4F2EC;border-color:#E3DFD5}
 .msgbox{margin-top:12px;border:1.5px solid var(--line);background:#FCFBF8;border-radius:14px;padding:12px 14px}
 .msgbox.copied{border-color:var(--sage);background:var(--sage-mist)}
 .msgbox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;line-height:1.65;color:var(--ink);-webkit-user-select:text;user-select:text}
@@ -278,7 +290,7 @@ details[open] .chev{transform:rotate(180deg)}
 /* ============================================================
    필라테스 시간 조율 — 단일 파일 정적 웹앱
    · 선생님 화면(기본): 시간표 편집 + 회원 명단 + 확정 회원 메모(localStorage)
-   · 회원 화면(#s=...): 열린 시간만 표시 → 신청 문구 복사
+   · 회원 화면(#s=...): 운영 요일×시간 전체 표시 — 열린 시간은 선택 버튼, 그 외(확정·닫힘)는 회색 「마감」 칸(이름 비공개) → 신청 문구 복사
    · 확정 회원 이름과 회원 명단은 공유 링크(#s=)에 절대 담지 않는다.
    ============================================================ */
 
@@ -772,8 +784,8 @@ function renderTeacherInto(app) {
     : '';
 
   const hint = ui.mode === 'book'
-    ? '칸을 탭해 <b>확정 회원 이름</b>을 적어요. 회원 명단에 등록한 회원은 시트에서 탭 한 번으로 확정해요. 확정한 칸은 회원 화면에서 자동으로 빠져요.'
-    : '칸을 탭하면 <b>열림 ↔ 닫힘</b>이 바뀌어요. 회원 화면에는 <b>열림</b> 칸만 보여요.';
+    ? '칸을 탭해 <b>확정 회원 이름</b>을 적어요. 회원 명단에 등록한 회원은 시트에서 탭 한 번으로 확정해요. 확정한 칸은 회원 화면에서 회색 <b>마감</b> 칸으로 보여요(이름은 안 보여요).'
+    : '칸을 탭하면 <b>열림 ↔ 닫힘</b>이 바뀌어요. 회원 화면에는 <b>열림</b> 칸은 선택 버튼으로, 확정·닫힘 칸은 회색 <b>마감</b> 칸으로 보여요(이름은 안 보여요).';
 
   const settingsHtml =
     '<section class="card">' +
@@ -953,7 +965,7 @@ function sharePanelHtml() {
   return '<div class="sharepanel" id="shareBox">' +
     '<div class="sp-head"><span>🔗 회원 공유 링크</span><span class="ok">' + (ui.shareCopied ? '복사됨 ✓' : '아래 링크를 복사해 주세요') + '</span></div>' +
     '<div class="linkbox" id="linkBox">' + esc(ui.shareLink) + '</div>' +
-    '<p class="sp-note">열린 시간 ' + cnt.open + '칸 담김 · 링크 ' + ui.shareLink.length + '자 · 확정 회원 이름은 링크에 담기지 않아요.</p>' +
+    '<p class="sp-note">열린 시간 ' + cnt.open + '칸 담김 · 회원 화면엔 마감 ' + (cnt.total - cnt.open) + '칸으로 표시 · 링크 ' + ui.shareLink.length + '자 · 확정 회원 이름은 링크에 담기지 않아요.</p>' +
     '<p class="sp-sub">카톡에 붙여넣을 안내 문구</p>' +
     '<div class="invitebox" id="inviteBox">' + esc(kakaoInviteText()) + '</div>' +
     '<div class="sp-btns">' +
@@ -977,24 +989,42 @@ function renderMemberInto(app, isPreview) {
   const openSet = new Set(vm.open.map(function (p) { return p[0] + '-' + p[1]; }));
   ui.member.picks = ui.member.picks.filter(function (k) { return openSet.has(k); });
 
+  /* 운영 요일(days) × 운영 시간(start~end) 전체를 요일별 카드로 표시.
+     열림(open)은 선택 버튼, 그 외(확정·닫힘)는 회색 「마감」 칸(disabled).
+     확정 회원 이름 등 개인 정보는 vm에 없으므로 절대 표시하지 않는다. */
   const days = [];
-  for (let d = 0; d < 7; d++) if (vm.open.some(function (p) { return p[0] === d; })) days.push(d);
+  for (let d = 0; d < 7; d++) if (vm.days[d]) days.push(d);
+  let openTotal = 0, closedTotal = 0;
 
   const dayHtml = days.map(function (d) {
-    const slots = vm.open.filter(function (p) { return p[0] === d; }).sort(function (a, b) { return a[1] - b[1]; });
-    return '<div class="dayblock">' +
-      '<div class="dayhead"><h3>' + DAYS_FULL[d] + '</h3><span>' + slots.length + '개 시간</span></div>' +
-      '<div class="slots">' + slots.map(function (p) {
-        const key = p[0] + '-' + p[1];
+    let dOpen = 0, dClosed = 0;
+    const cells = [];
+    for (let h = vm.start; h < vm.end; h++) {
+      const key = d + '-' + h;
+      if (openSet.has(key)) {
+        dOpen++;
         const idx = ui.member.picks.indexOf(key);
         const on = idx >= 0;
-        return '<button type="button" class="slot' + (on ? ' on' : '') + '" data-act="pick" data-key="' + key + '" aria-pressed="' + on + '" aria-label="' + DAYS_FULL[d] + ' ' + hhmm(p[1]) + (on ? ' ' + (idx + 1) + '순위 선택됨' : '') + '">' +
-          '<span class="t">' + hhmm(p[1]) + '</span>' +
+        cells.push('<button type="button" class="slot' + (on ? ' on' : '') + '" data-act="pick" data-key="' + key + '" aria-pressed="' + on + '" aria-label="' + DAYS_FULL[d] + ' ' + hhmm(h) + (on ? ' ' + (idx + 1) + '순위 선택됨' : '') + '">' +
+          '<span class="t">' + hhmm(h) + '</span>' +
           '<span class="rk" aria-hidden="true">' + (on ? (idx + 1) + '순위' : '1순위') + '</span>' +
-        '</button>';
-      }).join('') + '</div>' +
+        '</button>');
+      } else {
+        dClosed++;
+        cells.push('<button type="button" class="slot closed" data-state="closed" disabled aria-disabled="true" aria-label="' + DAYS_FULL[d] + ' ' + hhmm(h) + ' 마감">' +
+          '<span class="t">' + hhmm(h) + '</span>' +
+          '<span class="mk" aria-hidden="true">마감</span>' +
+        '</button>');
+      }
+    }
+    openTotal += dOpen; closedTotal += dClosed;
+    return '<div class="dayblock" data-day="' + d + '">' +
+      '<div class="dayhead"><h3>' + DAYS_FULL[d] + '</h3><span>열림 ' + dOpen + ' · 마감 ' + dClosed + '</span></div>' +
+      '<div class="slots">' + cells.join('') + '</div>' +
     '</div>';
   }).join('');
+
+  const summaryHtml = '<p class="msum" id="slotSummary">열린 시간 <b id="sumOpen">' + openTotal + '</b>칸 <span class="sep" aria-hidden="true">·</span> <span class="moff-c">마감 <b id="sumClosed">' + closedTotal + '</b>칸</span></p>';
 
   const hasPicks = ui.member.picks.length > 0;
   const msgText = hasPicks ? memberMessage(vm, ui.member) : '시간을 고르면 여기에 신청 문구가 만들어져요.';
@@ -1007,14 +1037,17 @@ function renderMemberInto(app, isPreview) {
         '<div class="hero-txt">' +
           '<p class="kicker">' + esc(vm.period || '수업 시간 조율') + '</p>' +
           '<h1>' + esc(vm.studio || CODEC_DEFAULTS.studio) + '</h1>' +
-          '<p class="meta">' + vm.duration + '분 수업 · 열린 시간 ' + vm.open.length + '개</p>' +
+          '<p class="meta">' + vm.duration + '분 수업 · 열린 시간 ' + openTotal + '칸 · 마감 ' + closedTotal + '칸</p>' +
         '</div>' +
       '</header>' +
       (vm.notice ? '<div class="notice">' + esc(vm.notice) + '</div>' : '') +
       '<section class="card">' +
         '<div class="step-head"><span class="step-num">1</span><h2>가능한 시간을 골라 주세요</h2></div>' +
-        '<p class="step-sub">최대 3개까지 고를 수 있어요. 누른 순서대로 1·2·3순위가 되고, 다시 누르면 풀려요.</p>' +
-        (days.length ? dayHtml : '<p class="emptyline">지금 열려 있는 시간이 없어요. 선생님께 새 링크를 요청해 주세요.</p>') +
+        '<p class="step-sub">최대 3개까지 고를 수 있어요. 누른 순서대로 1·2·3순위가 되고, 다시 누르면 풀려요. 회색 <b>마감</b> 칸은 고를 수 없어요.</p>' +
+        summaryHtml +
+        '<div class="legend mlegend" aria-hidden="true"><span><i class="sw open"></i>열린 시간 (선택 가능)</span><span><i class="sw moff"></i>마감 (선택 불가)</span></div>' +
+        (openTotal === 0 ? '<p class="emptyline">지금 열려 있는 시간이 없어요. 선생님께 새 링크를 요청해 주세요.</p>' : '') +
+        dayHtml +
       '</section>' +
       '<section class="card">' +
         '<div class="step-head"><span class="step-num">2</span><h2>이름을 알려 주세요</h2></div>' +
@@ -1598,6 +1631,8 @@ function handleRestoreFile(file) {
 /* ---------- member actions ---------- */
 function onPick(key) {
   if (!ui.vm) return;
+  /* 닫힌(마감) 칸은 열린 시간 목록에 없으므로 무시한다. */
+  if (!ui.vm.open.some(function (p) { return p[0] + '-' + p[1] === key; })) return;
   const i = ui.member.picks.indexOf(key);
   if (i >= 0) ui.member.picks.splice(i, 1);
   else if (ui.member.picks.length >= 3) { toast('1순위부터 3순위까지, 세 개까지만 고를 수 있어요.'); return; }
